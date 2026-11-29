@@ -1,5 +1,5 @@
 /* اختبار دخان: يحمّل صفحة المتجر المطوّرة في jsdom ويراقب أخطاء وقت التشغيل */
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { JSDOM, VirtualConsole } from "jsdom";
 
 const html = readFileSync("index.html", "utf8");
@@ -68,11 +68,14 @@ setTimeout(() => {
   check("courier loop is smooth", (d.querySelector("style")?.textContent || "").includes("@keyframes crRide{0%{transform:translateX(104vw);opacity:0}"));
   check("map request animation present", !!d.querySelector(".map-req") && html.includes("طلبات الزبائن"));
   check("map requests are people with phones", !!d.querySelector("#reqPerson") && d.querySelectorAll(".map-req use[href='#reqPerson']").length === 3 && !html.includes("reqFly"));
+  check("map legend and request label removed", !d.querySelector(".maplegend") && !d.querySelector(".mlg") && !d.querySelector(".mkey") && !html.includes('class="mlg"') && !html.includes(">طلبات الزبائن<"));
   check("map convoy language-independent", html.includes("var ORDER=[1,0,7,8,6,5,4,3,2]") && html.includes("data-ci"));
   check("iOS header overlap guard present", html.includes("@supports (-webkit-touch-callout:none)") && html.includes("header{z-index:50;isolation:isolate;-webkit-transform:translateZ(0)"));
   check("iOS lite mode no longer hides map motion", html.includes("navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2") && html.includes("document.documentElement.classList.contains(\"lite\")||document.body.classList.contains(\"lite\")"));
   check("house-rent ad location field present", !!d.querySelector("#adLocWrap[hidden]") && [].some.call(d.querySelectorAll("#adcat option"), o => o.textContent === "بيت للايجار") && html.includes("loc:$(\"#adcat\").value==='بيت للايجار'"));
   check("profile visit links present", html.includes('href="#u=${encodeURIComponent(x.n)}"'));
+  check("profile visit button uses store accent", html.includes('class="btn prod" href="#u=${encodeURIComponent(x.n)}"') && !html.includes('class="btn" href="#u=${encodeURIComponent(x.n)}"'));
+  check("official icon adopted from icon1.png", html.includes("icon1.png") && ["icon-192.png", "icon-512.png", "apple-touch-icon.png"].every(f => existsSync(f)));
   check("nav highlight follows profile", html.includes("inProfile") && html.includes("if(window.navSync)window.navSync()"));
   check("app badge sync present", html.includes("function syncAppBadge") && html.includes("navigator.setAppBadge"));
   check("early translation block present", html.includes("ترجمة مبكرة") && html.includes("'سيارة':'Erebe'"));
@@ -105,6 +108,9 @@ setTimeout(() => {
   check("sheet emoji → SVG icon in card", !!thumbSvg);
   d.querySelector("#openCart")?.click();
   check("cart opens with SVG row icon", d.querySelector("#cart")?.classList.contains("open") && !!d.querySelector("#items svg.icn"));
+  const gs = readFileSync("apps-script.fixed.gs", "utf8");
+  check("Apps Script UI labels Arabic", gs.includes("منح صلاحيات التخزين السحابي") && gs.includes("'تفعيل إشعارات الجوال', 'menuPush'") && gs.includes("معرّف التطبيق:") && gs.includes("المشغّل التلقائي:") && !gs.includes("OneSignal App ID") && !gs.includes("App ID: "));
+  check("Apps Script sheet names and headers Arabic", ["SHEET_NAME = 'الطلبات'", "RATE_SHEET = 'التقييمات'", "PROD_SHEET = 'المنتجات'", "VEH_SHEET = 'المركبات'", "DIR_SHEET = 'الدليل'", "ADS_SHEET = 'الإعلانات'"].every(x => gs.includes(x)) && !/\w+_HEAD\s*=\s*\[[^\]]*[A-Za-z]/.test(gs));
   console.log(errors.length ? "\nRUNTIME ERRORS:\n" + errors.join("\n") : "\nNO RUNTIME ERRORS 🎉");
   process.exit(errors.length ? 1 : 0);
 }, 1500);

@@ -1,13 +1,13 @@
 # PROJECT_MAP.md — متجر متجري
 
-> GENERATED_AT: 2026-11 (تحقّق عبر shell: 2026-11-29 05:16 +03:00)
+> GENERATED_AT: 2026-11 (تحقّق عبر shell: 2026-11-29 05:52 +03:00)
 > SOURCE_OF_TRUTH: `index.html` — وهو الملف الذي تخدمه GitHub Pages فعلياً.
 
 ## [TECH_STACK]
 
 | الطبقة | التقنية | الإصدار/المرجع | تاريخ التحقق |
 | --- | --- | --- | --- |
-| الواجهة | HTML + CSS + JS مضمّنة في ملف واحد | `index.html` (~354KB) | 2026-11 |
+| الواجهة | HTML + CSS + JS مضمّنة في ملف واحد | `index.html` (~383KB) | 2026-11 |
 | النشر | GitHub Pages ( فرع `main` ) | `muhammadfx331.github.io/store` | 2026-11 |
 | البيانات | Google Apps Script → Sheet (`products=1`, `pros=1`, `vehicles=1`, `ratings=1`, POST orders) | رابط مُضمّن في `index.html` + `apps-script.fixed.gs` للصق في محرر السكربت | 2026-11 |
 | إشعارات الجوال | OneSignal Web SDK v16 (`external_id` = آخر 9 أرقام أو `adm…`) + REST `/notifications` | App ID عام في `index.html`؛ الـ Key سري في Script Properties فقط | 2026-11 |
@@ -37,25 +37,30 @@
 15. فتح أي `<dialog>` (مفضلة/منتج/إشعارات…) → `html/body:has(dialog[open])` يمنع تمرير الخلفية → الإغلاق (X/Escape/نقر الخلفية) يعيد التمرير تلقائياً.
 16. اختيار Kurdî مع اللغة محفوظة → `addKU` مبكر قبل أول `render()` + ترجمة الخيارات والـ placeholders → لا تبقى حقول عربية في العرض الأول ولا بعد التبديل.
 17. طلب غير مقروء/إشعار جديد → `syncAppBadge()` → `navigator.setAppBadge(n)` → شارة رقمية على أيقونة PWA في المتصفحات الداعمة؛ تُمسح عند فتح الإشعارات أو تبويب الطلبات فقط.
-18. قسم الخريطة → طلبات زبائن متحركة (CSS) + رابط سعر الصرف `open.er-api.com` (كاش 6 ساعات + احتياطي 120) → حركة بلا API مدفوع ورقم SYP ظاهر في التذييل.
+18. قسم الخريطة → قافلة + أشخاص طلبات يتحركون بـ `requestAnimationFrame`/`setAttribute` (لا تحريك SVG بـ CSS) + رابط سعر الصرف `open.er-api.com` (كاش 6 ساعات + احتياطي 120) → حركة تعمل في Safari/iOS ورقم SYP ظاهر في التذييل.
 19. شاشة ≤640px → `.seg`/`.tgrid` يتحولان لتمرير أفقي بـ `flex:0 0 auto` و`min-width:max-content` → لا قصّ لاسم «الخدمات وأصحاب المهن» ولا للبلاطات، ومساحة اللمس تبقى كافية.
 20. الضغط على بلاطة مهنة → تحديث `aria-pressed` في العقدة نفسها + `pros(true)` + `data-no-reveal="1"` → لا إعادة إدخال للعقد ولا وميض، واللون ينتقل بانتقال CSS موجود.
+21. iPhone/iOS فقط (`@supports (-webkit-touch-callout:none)`) → الهيدر اللاصق يأخذ `z-index:50` + طبقة compositing، والبطاقات تعزل طبقتها → شارة «الخصم» وزر المفضلة ما يظهران فوق الهيدر عند التمرير؛ desktop/Android ما تغيّرا.
+22. iPhone مع `hardwareConcurrency<=4` → لم يعد يُضاف `lite` (العتبة الآن `<=2` ويُضاف للعنصرين html/body، والـ JS يفحصهما معاً) → عناصر الخريطة ما تعود مخفية بينما الـ rAF يعمل، فتظهر الحركة على الآيفون.
+23. إعلان «بيت للايجار» → حقل `#adloc` يظهر فقط لهذا القسم → يُرسل كـ `loc` في `sendad` → Apps Script يخزّنه في عمود 15 «الموقع» ويعيده في `adsList_` → يظهر بأمان داخل بطاقة الإعلان بعد المراجعة.
+24. الوضع العربي → `AR_FIX` (170 مدخلاً) يُطبّق في `t()/tr()/trPh()` قبل العرض فقط → الفصحى تظهر للمستخدم، مفاتيح `KU` وقيمها الكوردية تبقى كما هي، وبيانات الجدول/المستخدم لا تُرجم.
 
 ## [ARCHITECTURE]
 
 - المصدر الوحيد للمنتج: `index.html`. لا خطوة build لـ Pages؛ ملفات `App.tsx`/`ui.tsx`/`route.ts`/CSS المتفرّقة هي بقايا قالب Next **غير مستخدمة في النشر**.
 - طبقة الأنيميشن الجديدة: كتلة CSS واحدة في نهاية `<style>` (إضافة فقط). لا Shared/Core: مسار `index.html` مكرَّر مرتين في ملفَي اختبار فقط، بلا منطق، فالتجريد غير مبرَّر (Simplicity First).
-- حدود التعديل: الحركات تعمل بـ CSS وتُعطَّل تلقائياً مع `prefers-reduced-motion`؛ تغييرات JS في الإشعارات كانت سطرية (login/autoResubscribe/مستمعو الحالة) ولم تمسّ السلة أو الطلبات.
-- الترجمة: كتلة `addKU` واحدة قبل أول `chips();render()` تسبق الكتل المتأخرة؛ `trPh()` ترجم الـ placeholders و`document.title` يُحدَّث مع اللغة؛ خيارات المدن/المركبة تُترجم عبر `tr()` لا عبر template مزدوج.
+- حدود التعديل: معظم الحركات تعمل بـ CSS، وحركة الخريطة صارت بـ JS (`requestAnimationFrame` + `setAttribute`) لتفادي مشاكل Safari مع تحويلات SVG؛ كلها تُعطَّل تلقائياً مع `prefers-reduced-motion` و`.lite`. تغييرات الإشعارات كانت سطرية ولم تمسّ السلة أو الطلبات.
+- الترجمة: كتلة `addKU` واحدة قبل أول `chips();render()` تسبق الكتل المتأخرة؛ `KU` يبقى `{عربي: Kurdî}` كما هو. طبقة `AR_FIX` جديدة تُطبَّق في الوضع العربي فقط داخل `t()/tr()/trPh()` فيعرض المستخدم الفصحى من غير تغيير مفاتيح البحث ولا قيم الكوردية. `trPh()` ترجم الـ placeholders و`document.title` يُحدَّث مع اللغة؛ خيارات المدن/المركبة تُترجم عبر `tr()` لا عبر template مزدوج.
 - التنقل: `navSync()` صار يعرف حالة `#ppage`، و`hideProfile()/showProfile()` تستدعيانه؛ أُزيلت الإضاءة اليدوية في زر «ملفي».
 - النوافذ والشارة: قفل التمرير CSS-only عبر `:has(dialog[open])`؛ `badge()/addNotif()/الجرس/visibilitychange` تستدعي `syncAppBadge()` بدل المسح عند كل فتح.
-- الخريطة: طبقة `.map-req` داخل SVG موجودة مع `.lite` و`prefers-reduced-motion`؛ سعر الصرف كان موجوداً أصلاً ويبقى مصدره مجانياً بدون مفتاح مع attribution.
+- الخريطة: `#reqPerson` داخل `<defs>` وثلاثة `<use class="map-req">` بمسارات `data-from/data-to`، تُحرَّك بحلقة rAF واحدة؛ `.lite` و`prefers-reduced-motion` يخفيانها. سعر الصرف كان موجوداً أصلاً ويبقى مصدره مجانياً بدون مفتاح مع attribution.
 - الموبايل: كتلة CSS أخيرة في `<style>` تتجاوز `.seg button{flex:1}` و`#tabVeh{white-space:nowrap}` على الشاشات الصغيرة فقط؛ `.tgrid` يصير flex أفقي بـ snap، والعمودي/الـ desktop كما كان.
 - البلاطات: `pros(listOnly)` يبني الشريط مرة واحدة؛ الضغط يحدّث `aria-pressed` فقط ويعيد القائمة مع منع `.rv` عبر `data-no-reveal`، فلا وميض ولا إعادة تشغيل `popIn`.
+- الإعلانات: قسم جديد `بيت للايجار` في `AD_CATS`/`ADS_CATS` مع حقل `loc` اختياري يظهر فقط لهذا القسم؛ عمود «الموقع» أُضيف في نهاية `ADS_HEAD` (لا إزاحة للأعمدة القديمة) مع ضمان تلقائي لعنوان العمود في `adsSheet_()`، و`adsList_` يعيد `loc` ليُعرض بـ `esc()`.
 - التطبيق: TWA عبر PWABuilder/Bubblewrap هو المسار المجاني الأنسب، لكنه لا يحوّل اشتراك OneSignal Web إلى أصلي ولا يعطي شارة رقمية على أندرويد؛ `/.well-known/assetlinks.json` يجب أن يكون في جذر الدومين `muhammadfx331.github.io` وبصمة توقيع حقيقية.
 - OneSignal: `serviceWorkerPath` نسبية بلا slash بادئ، والـ scope `/store/push/onesignal/` منفصل عن `sw.js` الخاص بـ PWA. الـ REST Key لا يظهر أبداً في `index.html`.
 - الإشعارات من Apps Script: `pushOS_` يستخدم `Authorization: Key …` على `https://api.onesignal.com/notifications`، ويفحص `recipient_count`، ويحفظ `LAST_PUSH` للفحص دون كشف السر.
-- الاختبار: `smoke.mjs` و`smoke-store.mjs` يحمّلان `index.html` عبر jsdom مع محاكاة `fetch` و`matchMedia` و`<dialog>`؛ السكربت يُفحص أيضاً بـ `node --check`.
+- الاختبار: `smoke.mjs` و`smoke-store.mjs` يحمّلان `index.html` عبر jsdom مع محاكاة `fetch` و`matchMedia` و`<dialog>`؛ يتحققان من طبقة الفصحى، حقل موقع البيت، حركة الخريطة، وحماية iOS. النتيجة الحالية: `smoke.mjs` بلا أخطاء، `smoke-store.mjs` 37/37، و`node --check` لجميع مقاطع `<script>` + نسخة `.gs`.
 
 ## [ORPHANS & PENDING]
 
@@ -64,8 +69,8 @@
 | `route.ts` يستورد `@/db` غير موجود | بقايا قالب Next | إما حذف الملف أو إضافة `db/` — لم يُطلب، لم يُلمس | pre-existing |
 | `jsdom` غير مضاف رسمياً لـ `package.json` | ثُبّت محلياً بـ `--no-save` لتجنّب تغيير القفل | إضافة devDependency + سكربت `test:smoke` عند الموافقة | pending |
 | الدفع المباشر لـ GitHub | لا `GITHUB_TOKEN` ولا `gh` في البيئة | توفير توكن بصلاحية `contents:write` أو رفع الملفات يدوياً | blocked |
-| تغييرات الواجهة والاختبارات محلية فقط | لم يتوفر توكن | رفع `index.html` + `smoke.mjs` + `smoke-store.mjs` + هذا الملف + `USAGE.md` | pending |
-| `apps-script.fixed.gs` ليس على GitHub | سكربت الجدول يُpaste في محرر Apps Script لا في Pages | لصق المحتوى في محرر السكربت + نشر إصدار جديد + تشغيل «تفعيل إشعارات الجوال» | pending |
+| تغييرات الواجهة والاختبارات محلية فقط | لم يتوفر توكن | رفع `index.html` + `smoke.mjs` + `smoke-store.mjs` + `PROJECT_MAP.md` + `USAGE.md` إلى Pages | pending |
+| `apps-script.fixed.gs` ليس على GitHub (تحديثه مطلوب الآن) | سكربت الجدول يُpaste في محرر Apps Script لا في Pages؛ النسخة الجديدة تضيف تصنيف/عمود «الموقع» للإعلانات | لصق المحتوى في محرر السكربت + نشر إصدار جديد + تشغيل «تفعيل إشعارات الجوال» | pending |
 | نشر الويب في Apps Script | فحص المتصفح الحي أعاد HTML/302 بدل JSON على `?ratings=1` | إعادة النشر بـ «任何人 / Anyone» + «من أنا» وتحديث رابط `/exec` إن تغيّر | pending |
 | تحقّق وصول الإشعار للمستخدم | يحتاج subscription حقيقي وصلاحية إشعار مسموحة | تشغيل «فحص الإشعارات» ثم «تجربة إشعار على رقم» من قائمة السكربت | pending-user |
 | شارة رقمية على أيقونة PWA بعد إغلاق المتجر بالكامل | واجهة الويب لا تستطيع تحديث شارة أيقونة مشغّل مع إغلاق الصفحة؛ OneSignal Web لا يدعم badge، وAndroid/iOS لا يوفران BADGE API للويب | يتطلب تطبيق TWA/أصلي أو الاعتماد على نقطة الإشعار التي يرسمها النظام؛ ما أُضيف في المتجر هو الشارة في المتصفحات الداعمة أثناء تشغيل التطبيق | limited-by-platform |

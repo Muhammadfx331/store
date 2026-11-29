@@ -26,6 +26,7 @@ const PROS = {
 const VEH = { vehicles: [{ type: "car", cond: "used", name: "هيونداي", year: "2010", price: 5000, km: 120000, city: "قامشلو", phone: "0936193191", images: "" }] };
 
 let orderPosted = null;
+const adsPosted = [];
 
 const dom = new JSDOM(html, {
   url: "https://muhammadfx331.github.io/store/",
@@ -39,6 +40,7 @@ const dom = new JSDOM(html, {
       if (opts && opts.method === "POST") {
         const body = JSON.parse(opts.body || "{}");
         if (body.action === "addveh") return Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve("ok"), json: () => Promise.reject(new Error("not json")) });
+        if (body.action === "sendad") { adsPosted.push(body); return json({ ok: true, id: 123 }); }
         orderPosted = body;
         return Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve("{}"), json: () => Promise.resolve({}) });
       }
@@ -47,6 +49,7 @@ const dom = new JSDOM(html, {
       if (url.includes("vehicles=1")) return json(VEH);
       if (url.includes("ratings=1")) return json({ ratings: { 77: { a: 4.5, n: 2 } } });
       if (url.includes("track")) return json({ found: true, status: "تم التأكيد" });
+      if (url.includes("ads=1")) return json({ ads: [{ id: 12, title: "بيت للايجار تجريبي", cat: "بيت للايجار", desc: "تفاصيل وافية للإعلان التجريبي", price: 100, city: "قامشلو", loc: "قرب السوق", phone: "0936193191", date: "2026-11-29", featured: false }] });
       return json({});
     };
     window.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
@@ -173,6 +176,30 @@ await wait(200);
 check("قيد المراجعة: ما بيفتح صفحة ملف", $("#ppage").hidden);
 check("قيد المراجعة: بيحوّل لقسم الدليل", window.eval("view") === "pros");
 window.localStorage.setItem("owner", JSON.stringify({ ph: "0936193191", code: "ABCD-EFGH", name: "أبو محمد" }));
+
+/* ---------- 3c) موقع البيت لإعلان «بيت للايجار» ---------- */
+window.eval("openAd()");
+await wait(60);
+check("قسم «بيت للايجار» موجود بنافذة الإعلان", [...$("#adcat").options].some(o => o.value === "بيت للايجار"));
+check("خانة موقع البيت مخفية بالقسم الافتراضي", $("#adLocWrap").hidden);
+$("#adcat").value = "بيت للايجار";
+$("#adcat").dispatchEvent(new window.Event("change", { bubbles: true }));
+check("خانة موقع البيت تظهر لبيت للايجار", !$("#adLocWrap").hidden);
+$("#adt").value = "بيت للايجار تجريبي";
+$("#add").value = "تفاصيل وافية للإعلان التجريبي";
+$("#adcy").value = $("#adcy").options[0]?.value || "قامشلو";
+$("#adph").value = "0936193191";
+$("#adloc").value = "قرب السوق";
+$("#adsend").dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+await wait(400);
+const adPost = adsPosted[adsPosted.length - 1];
+check("إعلان بيت للايجار انرسل مع الموقع", adPost && adPost.cat === "بيت للايجار" && adPost.loc === "قرب السوق", JSON.stringify(adPost || {}).slice(0, 200));
+window.eval("spClose()");
+$("#adlg").close();
+await wait(60);
+window.eval("setView('ads')");
+await wait(120);
+check("الموقع بيظهر ببطاقة الإعلان", ($("#adlist .ad-loc")?.textContent || "").includes("قرب السوق"), ($("#adlist .ad-loc")?.textContent || "").slice(0, 80));
 
 /* ---------- 4) الطلبات ما تأثرت ---------- */
 $("#vaf") && $("#vadlg").close();

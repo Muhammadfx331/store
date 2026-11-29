@@ -746,10 +746,9 @@ aside{border-radius:28px}
 .mkey.hub{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent)}
 .mkey.city{background:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent)}
 .mkey.route{width:22px;height:0;border-radius:0;border-top:2.5px dashed color-mix(in srgb, var(--accent) 80%, transparent)}
-.map-req{animation:reqFly var(--d,8s) linear var(--delay,0s) infinite}
-.map-req circle{fill:var(--accent);stroke:color-mix(in srgb,var(--bgA) 80%,#fff);stroke-width:1.4}
-.map-req text{font-size:12px;font-weight:700;fill:var(--accent);text-anchor:middle}
-@keyframes reqFly{0%{opacity:0;transform:translate(0,0) scale(.6)}12%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(1)}}
+.map-req{opacity:0;will-change:transform,opacity}
+.map-req use{pointer-events:none}
+.map-live{transition:opacity .5s ease,transform .5s ease}
 .mkey.req{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
 
 /* ============ 16) ظهور العناصر عند التمرير ============ */
@@ -950,6 +949,8 @@ header .logo{flex:none;min-width:0}
 .ad-im{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .ad-im img{width:92px;height:92px;flex:none;border-radius:14px;object-fit:cover;cursor:zoom-in;border:1px solid var(--glass-line)}
 .ad-m{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ad-loc{display:inline-flex;align-items:center;gap:4px;color:var(--mute);font-size:.78rem;font-weight:600}
+.ad-loc .icn{width:14px;height:14px}
 .ad-p{font:800 1.1rem Cairo,Tajawal,sans-serif;color:var(--accent)}
 .ads-note{margin:2px 0 10px}
 dialog.spd{width:min(360px,calc(100% - 28px));text-align:center}
@@ -1020,6 +1021,15 @@ body,header,.card,.chip,.tile,.pro,.seg,aside,dialog{transition:background-color
 @media (max-width:440px){
   .seg button{font-size:.8rem;padding:8px 10px}
   .tgrid .tile{flex-basis:132px;min-width:132px}
+}
+
+/* ===== 23) iOS: عناصر البطاقة (الخصم/المفضلة) ما تطفو فوق الهيدر اللاصق ===== */
+@supports (-webkit-touch-callout:none){
+  header{z-index:50;isolation:isolate;-webkit-transform:translateZ(0);transform:translateZ(0)}
+  body::before{z-index:51}
+  #scrollProgress{z-index:60}
+  .card,.pc,.vcard,.tile,.ad,.pro{position:relative;z-index:0;isolation:isolate}
+  .card .badge,.card .fav,.tile .tc{z-index:1}
 }
 </style>
 </head>
@@ -1132,7 +1142,7 @@ body,header,.card,.chip,.tile,.pro,.seg,aside,dialog{transition:background-color
       <g class="map-routes"><path class="map-route" style="--rd:0.90s" d="M250 92 Q180 84 120 118" marker-end="url(#mapArrow)"/><path class="map-route" style="--rd:1.18s" d="M250 92 Q325 56 405 80" marker-end="url(#mapArrow)"/><path class="map-route" style="--rd:1.32s" d="M250 92 Q420 46 565 88" marker-end="url(#mapArrow)"/><path class="map-route" style="--rd:1.46s" d="M250 92 Q470 60 648 112" marker-end="url(#mapArrow)"/><path class="map-route" style="--rd:1.60s" d="M250 92 Q520 56 704 100" marker-end="url(#mapArrow)"/><path class="map-route" style="--rd:1.74s" d="M250 92 Q560 64 738 138" marker-end="url(#mapArrow)"/><path class="map-route" style="--rd:1.88s" d="M250 92 Q200 180 230 268" marker-end="url(#mapArrow)"/><path class="map-route" style="--rd:2.02s" d="M250 92 Q262 248 350 385" marker-end="url(#mapArrow)"/></g>
       <g class="map-city" style="--cd:0.90s"><circle class="map-ring" cx="120" cy="118" r="10"/><circle class="map-dot" cx="120" cy="118" r="5"/></g><text class="map-label" style="--cd:0.90s" data-ci="0" x="120" y="148" text-anchor="middle">سري كانية</text><g class="map-city" style="--cd:1.04s"><circle class="map-ring hubring" cx="250" cy="92" r="11"/><circle class="map-dot hub" cx="250" cy="92" r="6.5"/><g class="map-hubico" transform="translate(243 66)"><path d="M2 3h10l-.9 8.6a1.5 1.5 0 0 1-1.5 1.4H4.4a1.5 1.5 0 0 1-1.5-1.4Z" fill="#f08a3c"/><path d="M4.6 3V1.9a2.4 2.4 0 0 1 4.8 0V3" stroke="#f08a3c" stroke-width="1.6" fill="none"/></g></g><text class="map-label hub" style="--cd:1.04s" data-ci="1" x="250" y="60" text-anchor="middle">درباسية</text><g class="map-city" style="--cd:1.18s"><circle class="map-ring" cx="405" cy="80" r="10"/><circle class="map-dot" cx="405" cy="80" r="5"/></g><text class="map-label" style="--cd:1.18s" data-ci="2" x="405" y="110" text-anchor="middle">عامودا</text><g class="map-city" style="--cd:1.32s"><circle class="map-ring" cx="565" cy="88" r="10"/><circle class="map-dot" cx="565" cy="88" r="5"/></g><text class="map-label" style="--cd:1.32s" data-ci="3" x="565" y="118" text-anchor="middle">قامشلو</text><g class="map-city" style="--cd:1.46s"><circle class="map-ring" cx="648" cy="112" r="10"/><circle class="map-dot" cx="648" cy="112" r="5"/></g><text class="map-label" style="--cd:1.46s" data-ci="4" x="648" y="142" text-anchor="middle">تربسبية</text><g class="map-city" style="--cd:1.60s"><circle class="map-ring" cx="704" cy="100" r="10"/><circle class="map-dot" cx="704" cy="100" r="5"/></g><text class="map-label" style="--cd:1.60s" data-ci="5" x="708" y="74" text-anchor="middle">رميلان</text><g class="map-city" style="--cd:1.74s"><circle class="map-ring" cx="738" cy="138" r="10"/><circle class="map-dot" cx="738" cy="138" r="5"/></g><text class="map-label" style="--cd:1.74s" data-ci="6" x="742" y="168" text-anchor="middle">ديرك</text><g class="map-city" style="--cd:1.88s"><circle class="map-ring" cx="230" cy="268" r="10"/><circle class="map-dot" cx="230" cy="268" r="5"/></g><text class="map-label" style="--cd:1.88s" data-ci="7" x="230" y="298" text-anchor="middle">تل تمر</text><g class="map-city" style="--cd:2.02s"><circle class="map-ring" cx="350" cy="385" r="10"/><circle class="map-dot" cx="350" cy="385" r="5"/></g><text class="map-label" style="--cd:2.02s" data-ci="8" x="350" y="415" text-anchor="middle">الحسكة</text>
       <g class="map-convoy"><path class="map-tour" d="M250 92 Q180 84 120 118 Q150 200 230 268 Q270 340 350 385 C500 470 700 380 738 138 Q720 108 704 100 Q676 100 648 112 Q606 92 565 88 Q485 62 405 80 Q325 62 250 92"/><g class="map-bike" style="opacity:0"><g class="mv-bob"><circle cx="-7" cy="5.5" r="3.2" fill="#22302c" stroke="#58c2b0" stroke-width="1.4"/><circle cx="7.5" cy="5.5" r="3.2" fill="#22302c" stroke="#58c2b0" stroke-width="1.4"/><path d="M-7 5.5 -2.5-1.5H3l3.5 4.5M5.5-1.5 7-4.5" stroke="#0f4c45" stroke-width="2.3" fill="none" stroke-linecap="round"/><rect x="-12" y="-9" width="7.6" height="7" rx="1.8" fill="#f4a261" stroke="#b8632a" stroke-width="1.2"/><circle cx="1.8" cy="-7.6" r="2.7" fill="#f7f3ea" stroke="#c9c2b2" stroke-width="1.1"/><path d="M-1.8-4.6 1.6-5.6 4.6-2.2" stroke="#f08a3c" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></g><g class="map-truck" style="opacity:0"><g class="mv-bob tb"><rect x="-13" y="-8.5" width="15.5" height="11.5" rx="2" fill="#f4a261" stroke="#b8632a" stroke-width="1.3"/><rect x="-9.5" y="-6" width="6.6" height="5.4" rx="1.2" fill="#0f4c45"/><path d="M2.8 3V-4.2q0-1.6 1.6-1.6h3q1.2 0 1.9 1l1.7 2.7q.7 1 .7 2.1V3Z" fill="#14655a"/><path d="M5.4-4.4h2.2l1.3 2.1H5.4Z" fill="#bfe6f3"/><circle cx="-7.5" cy="5" r="3.1" fill="#22302c" stroke="#58c2b0" stroke-width="1.4"/><circle cx="7" cy="5" r="3.1" fill="#22302c" stroke="#58c2b0" stroke-width="1.4"/></g></g></g>
-      <g class="map-requests" aria-hidden="true"><g transform="translate(565 88)"><g class="map-req" style="--dx:-315px;--dy:4px;--d:7s;--delay:1.2s"><circle r="5"/><text y="-9">طلب</text></g></g><g transform="translate(704 100)"><g class="map-req" style="--dx:-454px;--dy:-8px;--d:9s;--delay:4s"><circle r="5"/><text y="-9">طلب</text></g></g><g transform="translate(738 138)"><g class="map-req" style="--dx:-488px;--dy:-46px;--d:8s;--delay:6.5s"><circle r="5"/><text y="-9">طلب</text></g></g></g>
+      <g class="map-requests" aria-hidden="true"><defs><g id="reqPerson"><circle cx="0" cy="-9" r="3.2" fill="#f7f3ea" stroke="#0f4c45" stroke-width="1.1"/><path d="M0-5.5v7.5" stroke="#0f4c45" stroke-width="2.6" stroke-linecap="round"/><path d="M0-2.6 4.8-4.8" stroke="#0f4c45" stroke-width="1.9" stroke-linecap="round"/><rect x="3.7" y="-8" width="3.6" height="5.4" rx="1" fill="#f08a3c" stroke="#b8632a" stroke-width=".8"/><circle cx="5.5" cy="-5.3" r=".75" fill="#fff"/><path d="M0 2-3.4 7M0 2 3.4 7" stroke="#0f4c45" stroke-width="1.9" stroke-linecap="round"/></g></defs><g class="map-req" data-from="565 88" data-to="250 92" data-dur="7200" data-delay="1200" style="opacity:0"><use href="#reqPerson"/></g><g class="map-req" data-from="704 100" data-to="250 92" data-dur="8600" data-delay="4300" style="opacity:0"><use href="#reqPerson"/></g><g class="map-req" data-from="738 138" data-to="250 92" data-dur="7900" data-delay="6800" style="opacity:0"><use href="#reqPerson"/></g></g>
     </svg>
   </div>
   <div class="maplegend">
@@ -1314,11 +1324,12 @@ body,header,.card,.chip,.tile,.pro,.seg,aside,dialog{transition:background-color
   <div class="ah"><h2 id="adT">أرسل إعلانك</h2><button class="pill" id="adX" style="color:var(--ink)">إغلاق</button></div>
   <div class="ab">
     <p class="note">إعلانك بيظهر بقسم الإعلانات بعد ما نراجعو. ما لازم تسجّل ملف.</p>
-    <label>القسم<select id="adcat"><option>بيع</option><option>شراء</option><option>إيجار</option><option>خدمات</option><option>وظائف</option><option>أخرى</option></select></label>
+    <label>القسم<select id="adcat"><option>بيع</option><option>شراء</option><option>إيجار</option><option>بيت للايجار</option><option>خدمات</option><option>وظائف</option><option>أخرى</option></select></label>
     <label>عنوان الإعلان<input id="adt" maxlength="80"></label>
     <label>تفاصيل الإعلان<textarea id="add" rows="4" maxlength="400"></textarea></label>
     <label>السعر بالدولار (اختياري)<input id="adp" type="number" inputmode="decimal" min="0" step="0.01" dir="ltr"></label>
     <label>المدينة<select id="adcy"></select></label>
+    <label id="adLocWrap" hidden>موقع البيت (اختياري)<input id="adloc" maxlength="80" placeholder="مثال: قرب السوق، الدرباسية"></label>
     <label>رقم التواصل (هاتف وواتساب)<input id="adph" type="tel" inputmode="tel" dir="ltr" placeholder="09xxxxxxxx" autocomplete="tel"></label>
     <label>اسمك (اختياري)<input id="adn" maxlength="40"></label>
     <div class="photorow"><div class="wprevs" id="adPrev" aria-hidden="true"><span class="av sq"><b style="font-weight:400"><svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3.1L8.6 5.5h6.8L16.9 8H20a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13.2" r="3.4"/></svg></b></span></div><div><button type="button" class="ghost" id="adPick">اختر حتى 3 صور (اختياري)</button><p class="note">صور واضحة بتزيد الاهتمام بإعلانك.</p></div></div>
@@ -1497,9 +1508,184 @@ const save=()=>{try{localStorage.setItem("cart",JSON.stringify(cart));localStora
 let lang='ar';try{lang=localStorage.getItem('lang')==='ku'?'ku':'ar'}catch(e){}
 const KU={'متجري':'Firoşgeha min','السلة':'Selik','ل.س':'SYP','منتجات سورية وأخرى مختارة، توصلك لباب البيت':'Hilberên sûrî û yên hilbijartî, heta ber deriyê malê','اطلب بدقيقتين، وادفع عند الاستلام أو عبر المحافظ الإلكترونية. نوصل للدرباسية وقامشلو وعامودا وديرك وغيرها.':'Di du deqeyan de ferman bide, di wergirtinê de bide an bi berîka elektronîk. Em digihînin Derbasiyê, Qamişlo, Amûdê, Dêrik û bajarên din.','الدفع عند الاستلام':'Dayîn dema wergirtinê','سيريتل كاش وMTN كاش وشام كاش':'Syriatel Cash, MTN Cash û Sham Cash','توصيل داخل محافظة الحسكة':'Gihandin li parêzgeha Hesekê','الكل':'Hemû','مواد غذائية وطبيعية':'Xwarin û hilberên xwezayî','إلكترونيات':'Elektronîk','أدوات منزلية':'Amûrên malê','صابون غار حلبي':'Sabûna defnê ya Helebê','قطعة 200 غ، تخمير سنوات':'Perçeyek 200 g, bi salan hatiye gihandin','زيت زيتون بكر':'Rûnê zeytûnê yê saf','عبوة 1 لتر':'Pakêtek 1 lître','زعتر بلدي':'Zahterê herêmî','برطمان 500 غ':'Kavilek 500 g','سماعات بلوتوث':'Guhekên Bluetooth','بطارية 20 ساعة':'Bataryaya 20 demjimêran','شاحن سريع 30 واط':'Şarjkera bilez 30 waat','مع كبل Type-C':'Bi kabloya Type-C','باور بانك 20000':'Power bank 20000','منفذان USB + Type-C':'Du dergehên USB + Type-C','طقم أكواب زجاج':'Setek qedehên cama','6 قطع':'6 perçe','مصباح LED قابل للشحن':'Lampeya LED ya şarjkirî','يضيء 8 ساعات':'8 saetan ronî dike','أضف للسلة':'Têxe selikê','ما في منتجات بهذا التصنيف حالياً.':'Niha di vê beşê de hilber tune ne.','السلة فارغة. أضف منتجاً من القائمة لتبدأ.':'Selik vala ye. Ji lîsteyê hilberek lê zêde bike.','سلتك':'Selika te','إغلاق':'Bigire','بيانات التوصيل':'Agahiyên gihandinê','الاسم الكامل':'Navê tevahî','رقم الهاتف':'Hejmara telefonê','المدينة':'Bajar','العنوان بالتفصيل (الحي، الشارع، أقرب معلم)':'Navnîşana berfireh (taxa, kolan, nîşana herî nêzîk)','طريقة الدفع':'Awayê dayînê','سيريتل كاش':'Syriatel Cash','MTN كاش':'MTN Cash','شام كاش':'Sham Cash','حوالة بنكية':'Rêkirina bankê','لو اخترت محفظة أو حوالة، نرسلك رقم الحساب على واتساب لتأكيد الطلب.':'Ger berîk an rêkirin hilbijêrî, em hejmara hesabê bi WhatsApp ji te re dişînin.','نحفظ بياناتك على جهازك فقط لتسهيل طلبك القادم.':'Em agahiyên te tenê li ser cîhaza te tomar dikin da ku fermana te ya din hêsan bibe.','المجموع':'Berhev','التوصيل':'Gihandin','الإجمالي':'Giştî','أرسل الطلب عبر واتساب':'Fermanê bi WhatsApp bişîne','– للتواصل واتساب:':'– Têkilî bi WhatsApp:','الدرباسية':'Derbasiyê','عامودا':'Amûdê','قامشلو':'Qamişlo','تربسبية':'Tirbespiyê','ديرك':'Dêrik','رميلان':'Rimêlan','تل تمر':'Til Temir','الحسكة':'Hesekê','السلة فارغة. أضف منتجاً أولاً.':'Selik vala ye. Pêşî hilberek lê zêde bike.','اكتب اسمك وعنوانك الكامل.':'Nav û navnîşana xwe ya tevahî binivîse.','رقم الهاتف غير صحيح. مثال: 0933123456':'Hejmara telefonê şaş e. Mînak: 0933123456'};
 Object.assign(KU,{'المنتجات':'Hilber','الخدمات وأصحاب المهن':'Xizmet û xwediyên pîşeyan','اطلب خدمة':'Xizmetekê bixwaze','سجّل كصاحب مهنة أو محل':'Wekî xwediyê pîşeyê an dikanê tomar bibe','اختر مهنة لعرض الأرقام':'Pîşeyekê hilbijêre da ku hejmaran bibînî','ما في أصحاب مهن مسجلين بهالقسم حالياً.':'Niha di vê pîşeyê de usta tomar nebûne.','إذا بتشتغل بهالمهنة، سجّل رقمك':'Ger tu di vê pîşeyê de dixebitî, hejmara xwe tomar bike','اتصال':'Telefon','واتساب':'WhatsApp','المهنة':'Pîşe','الاسم':'Nav','الاسم أو اسم المحل':'Nav an navê dikanê','وصف الشغل المطلوب':'Danasîna karê pêwîst','نبذة قصيرة (اختياري)':'Danasînek kurt (bi dilê xwe)','أرسل عبر واتساب':'Bi WhatsApp bişîne','سيفتح واتساب برسالة جاهزة، وتضغط إرسال.':'WhatsApp bi peyamek amade vedibe, tu tenê dikî Send.','اكتب اسمك.':'Navê xwe binivîse.','اكتب وصف الشغل المطلوب.':'Karê pêwîst binivîse.','معلم صحية':'Ustayê lûleyan','معلم كهرباء':'Ustayê elektrîkê','معلم بناء':'Ustayê avahiyê','معلم دهان':'Ustayê boyaxê','معلم زريقة':'Ustayê zirîqê','معلم حداد':'Ustayê hesinkar','محلات تجارية':'Dikanên bazirganî','كهرباء':'Elektrîk','صحية':'Tesîsat','قرطاسية':'Amûrên nivîsarê','عدة وأدوات':'Alav û amûr','دهان':'Boyax','كبل كهرباء نحاس 2.5 مم':'Kabloya elektrîkê ya sifir 2.5 mm','لفة 100 متر':'Pelek 100 metre','قاطع كهرباء 16 أمبير':'Qutkera elektrîkê 16 amper','قطعة واحدة':'Perçek','خلاط حمام':'Mixera hemamê','نحاس، ضمان سنة':'Sifir, garantiya salek','أنبوب PPR 25 مم':'Lûleya PPR 25 mm','عود 4 متر':'Çîpek 4 metre','دفتر 100 ورقة':'Defterek 100 rûpel','سطر، غلاف مقوى':'Bi rêzik, bi bergê req','طقم أقلام':'Setek pênûs','12 قلماً':'12 pênûs','مطرقة حديد':'Çekûcê hesin','500 غ، يد خشب':'500 g, destikê dar','شريط قياس 5 متر':'Metreya 5 metreyî','قفل أوتوماتيك':'Bi qufla otomatîk','دهان بلاستيك أبيض':'Boyaxa plastîk a spî','عبوة 18 لتر':'Pakêtek 18 lître','رولو دهان':'Roloya boyaxê','مع يد':'Bi destik'});
-const t=k=>lang==='ku'&&KU[k]||k;
-function tr(r){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentNode.tagName==='SCRIPT')continue;if(n._o===undefined)n._o=n.nodeValue;const k=n._o.trim();n.nodeValue=lang==='ku'&&KU[k]?n._o.replace(k,KU[k]):n._o}}
-function trPh(r){var l=(r||document).querySelectorAll('[placeholder]');[].forEach.call(l,function(e){if(e._ph===undefined)e._ph=e.getAttribute('placeholder');var k=e._ph.trim();e.setAttribute('placeholder',lang==='ku'&&KU[k]?e._ph.replace(k,KU[k]):e._ph)})}
+/* عرض الفصحى: نصوص الواجهة الشامية تُعرض بالفصحى في الوضع العربي فقط،
+   من غير ما نغيّر مفاتيح الكورمانجية ولا قيم الترجمة الكوردية. بيانات المستخدم والجدول لا تُترجَم. */
+const AR_FIX = {
+  "متجري – تسوّق أونلاين في سوريا": "متجري – تسوّق عبر الإنترنت في سوريا",
+  "تسوّق أونلاين من متجري: منتجات مختارة وأدوات بناء، وتوصيل لباب البيت في الدرباسية وقامشلو وعامودا وديرك وغيرها.": "تسوّق عبر الإنترنت من متجري: منتجات مختارة وأدوات بناء، وتوصيل إلى باب المنزل في الدرباسية وقامشلو وعامودا وديرك وغيرها.",
+  "توصيل لباب البيت": "توصيل إلى باب المنزل",
+  "منتجات سورية وأخرى مختارة، توصلك لباب البيت": "منتجات سورية وأخرى مختارة، تُوصَّل إلى باب منزلك",
+  "اطلب بدقيقتين، وادفع عند الاستلام أو عبر المحافظ الإلكترونية. نوصل للدرباسية وقامشلو وعامودا وديرك وغيرها.": "اطلب خلال دقيقتين، وادفع عند الاستلام أو عبر المحافظ الإلكترونية. نوصّل إلى الدرباسية وقامشلو وعامودا وديرك وغيرها.",
+  "أضف للسلة": "أضف إلى السلة",
+  "ما في منتجات بهذا التصنيف حالياً.": "لا توجد منتجات في هذا التصنيف حالياً.",
+  "– للتواصل واتساب:": "– للتواصل عبر واتساب:",
+  "لو اخترت محفظة أو حوالة، نرسلك رقم الحساب على واتساب لتأكيد الطلب.": "إذا اخترت محفظة أو حوالة، نرسل إليك رقم الحساب عبر واتساب لتأكيد الطلب.",
+  "ما في أصحاب مهن مسجلين بهالقسم حالياً.": "لا يوجد حرفيون مسجّلون في هذا القسم حالياً.",
+  "إذا بتشتغل بهالمهنة، سجّل رقمك": "إذا كنت تعمل في هذه المهنة، سجّل رقمك.",
+  "وصف الشغل المطلوب": "وصف العمل المطلوب",
+  "اكتب وصف الشغل المطلوب.": "اكتب وصف العمل المطلوب.",
+  "سيفتح واتساب برسالة جاهزة، وتضغط إرسال.": "سيفتح واتساب برسالة جاهزة، ثم تضغط «إرسال».",
+  "ما في طلبات محفوظة على هالجهاز بعد.": "لا توجد طلبات محفوظة على هذا الجهاز بعد.",
+  "ما لقينا منتج بهالفلاتر.": "لم نجد منتجاً بهذه الفلاتر.",
+  "ما في طلبات محفوظة على هالجهاز بعد. ": "لا توجد طلبات محفوظة على هذا الجهاز بعد. ",
+  "البيانات اللي منجمعها": "البيانات التي نجمعها",
+  "وين بتنحفظ": "أين تُحفظ",
+  "جاري البحث…": "جارٍ البحث…",
+  "التتبع التلقائي مو متاح حالياً. اسألنا على واتساب وبنخبرك بحالة طلبك.": "التتبع التلقائي غير متاح حالياً. اسألنا على واتساب وسنُخبرك بحالة طلبك.",
+  "ما لقينا طلب بهالرقم. تأكد من الرقم أو تواصل معنا.": "لم نجد طلباً بهذا الرقم. تأكد من الرقم أو تواصل معنا.",
+  "» وصار ظاهر بالدليل ✓": "» وأصبح ظاهراً في الدليل ✓",
+  "(تتغير حسب مكان الزبون، ونأكدها معك على واتساب قبل التوصيل)": "(تتغير حسب موقع العميل، ونؤكدها معك عبر واتساب قبل التوصيل)",
+  "تحذف هالطلب من قائمتك؟": "هل تريد حذف هذا الطلب من قائمتك؟",
+  "انحذف من قائمتك ✓": "حُذف من قائمتك ✓",
+  "تمسح كل الطلبات المنتهية (المستلمة والملغية) من قائمتك؟": "هل تريد مسح كل الطلبات المنتهية (المُسلَّمة والملغاة) من قائمتك؟",
+  "انمسحت الطلبات المنتهية ✓": "مُسحت الطلبات المنتهية ✓",
+  "تلغي هالطلب؟ رح نبلّغ صاحب المتجر فوراً.": "هل تريد إلغاء هذا الطلب؟ سنُبلّغ صاحب المتجر فوراً.",
+  "انلغى الطلب ✓ وبلّغنا صاحب المتجر.": "أُلغي الطلب ✓ وأبلغنا صاحب المتجر.",
+  "الطلب صار قيد التجهيز أو التوصيل وما عاد ينلغى من هون. تواصل معنا على واتساب.": "أصبح الطلب قيد التجهيز أو التوصيل ولم يعد يمكن إلغاؤه من هنا. تواصل معنا على واتساب.",
+  "ما لقينا الطلب بالجدول. إذا لسا ما وصل، تواصل معنا على واتساب.": "لم نجد الطلب في الجدول. إذا لم يصل بعد، تواصل معنا على واتساب.",
+  "رقم الهاتف ما بيطابق الطلب.": "رقم الهاتف لا يطابق الطلب.",
+  "بعد ما ترسل الطلب منتواصل معك على واتساب لتأكيدو وتحديد موعد التوصيل.": "بعد أن ترسل الطلب، نتواصل معك عبر واتساب لتأكيده وتحديد موعد التوصيل.",
+  "أجرة التوصيل بتظهر بالسلة حسب مدينتك قبل ما ترسل الطلب.": "تظهر أجرة التوصيل في السلة حسب مدينتك قبل أن ترسل الطلب.",
+  "إذا وصلك منتج تالف أو غير مطابق للطلب، تواصل معنا على واتساب بنفس يوم الاستلام ونرتّب معك الحل.": "إذا وصلك منتج تالف أو غير مطابق للطلب، تواصل معنا على واتساب في يوم الاستلام نفسه ونرتّب معك الحل.",
+  "لو اخترت محفظة أو حوالة، منرسلك رقم الحساب على واتساب لتأكيد الطلب. لا تدفع لأي حساب ما وصلك منا على واتساب.": "إذا اخترت محفظة أو حوالة، نرسل إليك رقم الحساب عبر واتساب لتأكيد الطلب. لا تدفع لأي حساب لم يصلك منا عبر واتساب.",
+  "الإشعارات اختيارية، وتقدر توقفها بأي وقت من إعدادات المتصفح أو الجوال.": "الإشعارات اختيارية، ويمكنك إيقافها في أي وقت من إعدادات المتصفح أو الهاتف.",
+  "اكتب بالرسالة: «طلب حذف بيانات» مع رقم هاتفك المسجّل (واسم الملف إن كنت مسجّلاً بالدليل).": "اكتب في الرسالة: «طلب حذف بيانات» مع رقم هاتفك المسجّل (واسم الملف إن كنت مسجّلاً في الدليل).",
+  "إرسال إشعارات بتغيّر حالة الطلب أو بالموافقة على ملفك بالدليل.": "إرسال إشعارات عند تغيّر حالة الطلب أو عند الموافقة على ملفك في الدليل.",
+  "مراجعة طلبات التسجيل بالدليل وعرض الملفات المقبولة.": "مراجعة طلبات التسجيل في الدليل وعرض الملفات المقبولة.",
+  "عند التسجيل بدليل الخدمات وأصحاب المهن: الاسم أو اسم المحل، النوع، المدينة، رقم الهاتف وواتساب، رابط الخريطة والنبذة (اختياريان)، والصور التي ترفعها. تظهر هذه البيانات علناً بالدليل بعد موافقتنا.": "عند التسجيل في دليل الخدمات وأصحاب المهن: الاسم أو اسم المتجر، النوع، المدينة، رقم الهاتف وواتساب، رابط الخريطة والنبذة (اختياريان)، والصور التي ترفعها. تظهر هذه البيانات علناً في الدليل بعد موافقتنا.",
+  "منوصّل لكل مدن الحسكة": "نوصّل إلى جميع مدن الحسكة",
+  "توصيل لباب البيت لكل مدينة بالمحافظة — اطلب ونحن نوصلك.": "توصيل إلى باب المنزل في كل مدينة بالمحافظة — اطلب ونحن نوصّل إليك.",
+  "طلبات الزبائن": "طلبات العملاء",
+  "الاسم أو اسم المحل": "الاسم أو اسم المتجر",
+  "رابط موقع المحل على خرائط جوجل (اختياري)": "رابط موقع المتجر على خرائط جوجل (اختياري)",
+  "الشراء من منتجات المحل يتم عن طريقنا فقط: أضف للسلة وأرسل الطلب.": "يتم شراء منتجات المتجر عبرنا فقط: أضف إلى السلة وأرسل الطلب.",
+  "زيارة المحل": "زيارة المتجر",
+  "صور من المحل ومنتجاته": "صور من المتجر ومنتجاته",
+  "منتجات المحل": "منتجات المتجر",
+  "الطلب بيتم من المتجر فقط: اضغط اطلب من المتجر على المنتج.": "يتم الطلب من المتجر فقط: اضغط «اطلب من المتجر» على المنتج.",
+  "أضف أول منتج لمحلك.": "أضف أول منتج إلى متجرك.",
+  "تحذف هالمنتج؟": "هل تريد حذف هذا المنتج؟",
+  "انحذف المنتج ✓": "حُذف المنتج ✓",
+  "أضف منتج لمحلك": "أضف منتجاً إلى متجرك",
+  "المنتج بيظهر بعد ما نراجعو. الزبون بيطلبو من المتجر عندنا، مو من صفحة المحل.": "يظهر المنتج بعد أن نراجعه. يطلبه العميل من متجرنا، لا من صفحة المحل.",
+  "اختر صورة وحدة على الأقل.": "اختر صورة واحدة على الأقل.",
+  "وصل منتجك للمراجعة، بيظهر بعد موافقتنا ✓": "وصل منتجك إلى المراجعة، ويظهر بعد موافقتنا ✓",
+  "وصلت للحد الأقصى من المنتجات. احذف منتج قديم.": "وصلت إلى الحد الأقصى من المنتجات. احذف منتجاً قديماً.",
+  "رح نراجع طلبك ونحذف الملف بعد ما نتأكد.": "سنراجع طلبك ونحذف الملف بعد أن نتأكد.",
+  "وصلنا طلب الحذف، بنراجعو ونحذف ملفك ✓": "وصلنا طلب الحذف، سنراجعه ونحذف ملفك ✓",
+  "عندك طلب حذف قيد المراجعة.": "لديك طلب حذف قيد المراجعة.",
+  "هالميزة لأصحاب المحال بس.": "هذه الميزة لأصحاب المحلات فقط.",
+  "هالميزة مو جاهزة بالسيرفر حالياً. تواصل معنا على واتساب لنلغي طلبك.": "هذه الميزة غير جاهزة على الخادم حالياً. تواصل معنا على واتساب لإلغاء طلبك.",
+  "صور واضحة بتزيد الاهتمام بإعلانك.": "صور واضحة تزيد الاهتمام بإعلانك.",
+  "إعلانك بيظهر بقسم الإعلانات بعد ما نراجعو. ما لازم تسجّل ملف.": "يظهر إعلانك في قسم الإعلانات بعد أن نراجعه. لا يلزمك تسجيل ملف.",
+  "الإعلانات من المستخدمين ومو من المتجر. شراء المنتجات بيتم عن طريق المتجر بس، أما الإعلانات فالتواصل فيها مباشر مع صاحب الإعلان — تأكد قبل ما تدفع أي مبلغ.": "الإعلانات من المستخدمين وليست من المتجر. يُتمّ شراء المنتجات عبر المتجر فقط، أما الإعلانات فالتواصل فيها مباشر مع صاحب الإعلان — تأكد قبل أن تدفع أي مبلغ.",
+  "بيع، شراء، إيجار، وظائف… بقسم الإعلانات": "بيع، شراء، إيجار، وظائف… في قسم الإعلانات",
+  "جاري إرسال إعلانك…": "جارٍ إرسال إعلانك…",
+  "رفع الصور ممكن ياخد لحظات.": "قد يستغرق رفع الصور لحظات.",
+  "وصل إعلانك لصاحب المتجر، وبيظهر بقسم الإعلانات بعد المراجعة. بيوصلك إشعار لما نوافق عليه.": "وصل إعلانك إلى صاحب المتجر، ويظهر في قسم الإعلانات بعد المراجعة. سيصلك إشعار عندما نوافق عليه.",
+  "ما قدرنا نتأكد إنو الطلب وصل. تأكد من الإنترنت وجرّب مرة تانية.": "لم نتمكن من التأكد من وصول الطلب. تأكد من الإنترنت وجرّب مرة أخرى.",
+  "ما في إعلانات حالياً. كن أول من يرسل إعلان!": "لا توجد إعلانات حالياً. كن أول من يرسل إعلاناً!",
+  "ما في إعلانات حالياً.": "لا توجد إعلانات حالياً.",
+  "جاري إرسال طلبك…": "جارٍ إرسال طلبك…",
+  "لا تسكّر الصفحة لحظات.": "لا تغلق الصفحة لحظات.",
+  "وصل طلب حذف ملفك لصاحب المتجر. رح يراجعو، وبتوصلك رسالة التأكيد بإشعار على جوالك.": "وصل طلب حذف ملفك إلى صاحب المتجر. سيراجعه، وستصلك رسالة التأكيد عبر إشعار على هاتفك.",
+  "فعّل إشعارات المتصفح حتى توصلك رسالة التأكيد، وإلا بنتواصل معك على واتساب.": "فعّل إشعارات المتصفح حتى تصلك رسالة التأكيد، وإلا فسنتواصل معك عبر واتساب.",
+  "وصلت للحد الأقصى للإعلانات. احذف إعلان قديم.": "وصلت إلى الحد الأقصى للإعلانات. احذف إعلاناً قديماً.",
+  "وصلت للحد الأقصى من الإعلانات. احذف إعلان قديم.": "وصلت إلى الحد الأقصى من الإعلانات. احذف إعلاناً قديماً.",
+  "ما في تقييمات لسا. كن أول من يقيّم!": "لا توجد تقييمات بعد. كن أول من يقيّم!",
+  "رأيك بالمنتج (اختياري)": "رأيك في المنتج (اختياري)",
+  "شكراً! تقييمك بيظهر بعد المراجعة ✓": "شكراً! يظهر تقييمك بعد المراجعة ✓",
+  "زبون": "عميل",
+  "صور واضحة من شغلك أو من منتجات محلك (3 صور كحد أقصى كل مرة).": "صور واضحة من عملك أو من منتجات متجرك (3 صور كحد أقصى في كل مرة).",
+  "جاري الرفع": "جارٍ الرفع",
+  "انضافت الصور ✓": "أُضيفت الصور ✓",
+  "انضافت بعض الصور": "أُضيفت بعض الصور",
+  "اخترنا أول 3 صور بس.": "اخترنا أول 3 صور فقط.",
+  "صورة واضحة من شغلك أو من منتجات محلك.": "صورة واضحة من عملك أو من منتجات متجرك.",
+  "انضافت الصورة ✓": "أُضيفت الصورة ✓",
+  "انحذفت الصورة ✓": "حُذفت الصورة ✓",
+  "اختر صورة أول.": "اختر صورة أولاً.",
+  "وصلت للحد الأقصى (12 صورة). احذف صورة قديمة.": "وصلت إلى الحد الأقصى (12 صورة). احذف صورة قديمة.",
+  "تحذف هالصورة؟": "هل تريد حذف هذه الصورة؟",
+  "اختر شو بدك تنشر — كل شي بيظهر بعد المراجعة.": "اختر ما تريد نشره — كل شيء يظهر بعد المراجعة.",
+  "بتظهر بصفحة ملفك": "تظهر في صفحة ملفك",
+  "بيظهر اسمك وصورتك بالدليل": "يظهر اسمك وصورتك في الدليل",
+  "انضافت للمفضلة ✓": "أُضيفت إلى المفضلة ✓",
+  "انشالت من المفضلة": "أُزيلت من المفضلة",
+  "مافي شي بالمفضلة بعد. اضغط على القلب بأي منتج لتحفظو هون.": "لا يوجد شيء في المفضلة بعد. اضغط على القلب في أي منتج لحفظه هنا.",
+  "هاي المنتجات اللي حفظتها بهالجهاز. اضغط القلب لتشيل أي منتج.": "هذه المنتجات التي حفظتها على هذا الجهاز. اضغط على القلب لإزالة أي منتج.",
+  "الموجود بالسلة منها": "الموجود في السلة منها",
+  "أضف الكل للسلة": "أضف الكل إلى السلة",
+  "ضفنا كل المفضلة للسلة ✓": "أضفنا كل المفضلة إلى السلة ✓",
+  "أضفناه للسلة ✓": "أُضيف إلى السلة ✓",
+  "طلبك قيد المراجعة. بيظهر ملفك لما نوافق عليه.": "طلبك قيد المراجعة. يظهر ملفك عندما نوافق عليه.",
+  "سجّل ملفك أول حتى تشوف ملفك.": "سجّل ملفك أولاً حتى ترى ملفك.",
+  "سجّل ملفك أول حتى تنشر.": "سجّل ملفك أولاً حتى تتمكن من النشر.",
+  "تم التفعيل. بتوصلك إشعارات طلبك بعد ما تبعتو.": "تم التفعيل. ستصلك إشعارات طلبك بعد أن ترسله.",
+  "لازم تسجّل ملفك بالدليل أول (رقم الهاتف + رمز التعديل).": "يجب أن تسجّل ملفك في الدليل أولاً (رقم الهاتف + رمز التعديل).",
+  "سجّل ملفك بالدليل": "سجّل ملفك في الدليل",
+  "صورة المحل أو شعارك أو صورتك. بتظهر دائرية.": "صورة المتجر أو شعارك أو صورتك. تظهر دائرية.",
+  "بعد الإرسال منراجع طلبك، ولما نوافق عليه بيظهر اسمك وصورتك بالدليل.": "بعد الإرسال نراجع طلبك، وعندما نوافق عليه يظهر اسمك وصورتك في الدليل.",
+  "ربط هالجهاز بملفي بدون تعديل": "ربط هذا الجهاز بملفي دون تعديل",
+  "هاد ملفك. افتحو من زر «ملفي» بالشريط السفلي لتضيف صور من أعمالك.": "هذا ملفك. افتحه من زر «ملفي» في الشريط السفلي لتضيف صوراً من أعمالك.",
+  "انشر حتى 10 صور مع كامل التفاصيل. المركبة بتظهر بقسم المركبات بعد ما نراجعها.": "انشر حتى 10 صور مع كامل التفاصيل. تظهر المركبة في قسم المركبات بعد أن نراجعها.",
+  "اخترنا أول 6 صور بس.": "اخترنا أول 6 صور فقط.",
+  "سنة الصنع مو منطقية.": "سنة الصنع غير منطقية.",
+  "وصلت مركبتك للمراجعة، بتظهر بقسم المركبات بعد موافقتنا ✓": "وصلت مركبتك إلى المراجعة، وتظهر في قسم المركبات بعد موافقتنا ✓",
+  "اخترنا أول 10 صور بس.": "اخترنا أول 10 صور فقط.",
+  "هالميزة لأصحاب المحال المسجلين بالدليل. سجّل ملفك أول.": "هذه الميزة لأصحاب المحلات المسجلين في الدليل. سجّل ملفك أولاً.",
+  "هاد رمز التعديل الخاص فيك. احتفظ فيه، لأنك بتحتاجو لتعدّل بياناتك وصورتك بعدين. ما بنقدر نعرضو مرة تانية.": "هذا رمز التعديل الخاص بك. احتفظ به، لأنك ستحتاجه لتعديل بياناتك وصورتك لاحقاً. لا نستطيع عرضه مرة أخرى.",
+  "أبلغنا على واتساب": "أبلغنا عبر واتساب",
+  "غيّر بس اللي بدك تغيّرو، وخلّي الباقي فاضي.": "غيّر فقط ما تريد تغييره، واترك الباقي فارغاً.",
+  "ضاع الرمز؟ تواصل معنا على واتساب ونعطيك رمز جديد.": "ضاع الرمز؟ تواصل معنا عبر واتساب ونعطيك رمزاً جديداً.",
+  "الرمز لازم يكون 8 خانات (أحرف وأرقام إنكليزي). تأكد إنو لوحة المفاتيح إنكليزي.": "يجب أن يكون الرمز 8 خانات (أحرف وأرقام إنجليزية). تأكد من أن لوحة المفاتيح إنجليزية.",
+  "رابط الخريطة لازم يبدأ بـ https://": "يجب أن يبدأ رابط الخريطة بـ https://",
+  "تعذّر قراءة الصورة. جرّب صورة تانية.": "تعذّر قراءة الصورة. جرّب صورة أخرى.",
+  "جاري الإرسال…": "جارٍ الإرسال…",
+  "ما قدرنا نتأكد إنو الطلب وصل. تأكد من الإنترنت أو ابعت طلبك عبر واتساب.": "لم نتمكن من التأكد من وصول الطلب. تأكد من الإنترنت أو أرسل طلبك عبر واتساب.",
+  "محاولات كتير. جرّب بعد ساعة.": "محاولات كثيرة. جرّب بعد ساعة.",
+  "هالرقم مسجّل من قبل. إذا هاد رقمك، تواصل معنا لنعطيك رمز التعديل.": "هذا الرقم مسجّل من قبل. إذا كان رقمك، تواصل معنا لنعطيك رمز التعديل.",
+  "هالاسم مستعمل. غيّر الاسم شوي.": "هذا الاسم مستخدم. غيّر الاسم قليلاً.",
+  "الصورة غير صالحة. جرّب صورة تانية.": "الصورة غير صالحة. جرّب صورة أخرى.",
+  "صار خطأ. جرّب مرة تانية.": "حدث خطأ. جرّب مرة أخرى.",
+  "غيّر شي واحد على الأقل.": "غيّر شيئاً واحداً على الأقل.",
+  "تم حفظ التعديلات ✓ بتظهر لما الزبائن يعيدوا فتح المتجر.": "حُفظت التعديلات ✓ وتظهر عندما يعيد العملاء فتح المتجر.",
+  "قيّمت هالمنتج من قبل. شكراً لك.": "قيّمت هذا المنتج من قبل. شكراً لك.",
+  "هاد القسم بيظهر إلك بس": "هذا القسم يظهر لك فقط",
+  "ما لقينا هالملف.": "لم نجد هذا الملف.",
+  "جاري التحميل…": "جارٍ التحميل…",
+  "ما في صور بعد.": "لا توجد صور بعد.",
+  "أضف أول صورة من شغلك ليشوفها الزبائن.": "أضف أول صورة من عملك ليراها العملاء.",
+  "هاد ملفك. افتحو لتضيف صور من أعمالك.": "هذا ملفك. افتحه لتضيف صوراً من أعمالك.",
+  "بنبلّغك لما تتغيّر حالة طلبك. بتوصلك الإشعارات والمتجر مفتوح أو مثبّت كتطبيق.": "سنُبلّغك عند تغيّر حالة طلبك. تصلك الإشعارات والمتجر مفتوح أو مثبّت كتطبيق.",
+  "تم السماح — جاري الاشتراك بجهازك…": "تم السماح — جارٍ الاشتراك في جهازك…",
+  "إشعارات الجوال غير متاحة على هذا المتصفح.": "إشعارات الهاتف غير متاحة على هذا المتصفح.",
+  "اضغط «فعّل إشعارات الجوال» للسماح.": "اضغط «فعّل إشعارات الهاتف» للسماح.",
+  "فعّل إشعارات الجوال": "فعّل إشعارات الهاتف",
+  "ما في إشعارات بعد.": "لا توجد إشعارات بعد.",
+  "نشر المركبات بالصور مو مفعّل بعد على سيرفر الجدول (Google Apps Script). المشكلة مو من جهازك ولا من الصور — صاحب المتجر لازم يحدّث السكربت ويعيد نشره. بياناتك ما ضاعت: أرسلها هلأ على واتساب.": "نشر المركبات بالصور غير مفعّل بعد على خادم الجدول (Google Apps Script). المشكلة ليست من جهازك ولا من الصور — على صاحب المتجر تحديث السكربت وإعادة نشره. بياناتك لم تضِع: أرسلها الآن على واتساب.",
+  "أرسل تفاصيل المركبة على واتساب": "أرسل تفاصيل المركبة عبر واتساب",
+  "(رح أرفق صور المركبة بهالمحادثة)": "(سأرفق صور المركبة في هذه المحادثة)",
+  "بتفتح المحادثة وكل التفاصيل مكتوبة فيها — أرفق معها صور المركبة واضغط إرسال.": "تُفتح المحادثة وكل التفاصيل مكتوبة فيها — أرفق بها صور المركبة واضغط إرسال.",
+  "ما قدرنا نوصل للسيرفر. تأكد من الإنترنت، أو أرسل تفاصيل المركبة على واتساب.": "لم نتمكن من الوصول إلى الخادم. تأكد من الإنترنت، أو أرسل تفاصيل المركبة على واتساب.",
+  "وصلنا للسيرفر بس ما قدر يحفظ (مو مشكلة إنترنت). جرّب بعد شوي، وإذا استمرت بلّغ صاحب المتجر.": "وصلنا إلى الخادم لكن لم يتمكن من الحفظ (ليست مشكلة إنترنت). جرّب بعد قليل، وإذا استمرت بلّغ صاحب المتجر.",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z\"/><circle cx=\"7.6\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/></svg> عروض فقط": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z\"/><circle cx=\"7.6\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/></svg> عروض فقط",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2.5\"/><path d=\"M12 7v6.2m0 0-2.6-2.6M12 13.2l2.6-2.6\"/><path d=\"M10 18h4\"/></svg> ثبّت المتجر كتطبيق": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2.5\"/><path d=\"M12 7v6.2m0 0-2.6-2.6M12 13.2l2.6-2.6\"/><path d=\"M10 18h4\"/></svg> ثبّت المتجر كتطبيق",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg> أضف منتج": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg> أضف منتجاً",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg> أضف صور من أعمالك": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg> أضف صوراً من أعمالك",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13.5h9l1-13.5\"/><path d=\"M10 11v6M14 11v6\"/></svg> حذف ملفي": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13.5h9l1-13.5\"/><path d=\"M10 11v6M14 11v6\"/></svg> حذف ملفي",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3 2.7 5.6 6.2.8-4.5 4.3 1.1 6.1L12 16.9l-5.5 2.9 1.1-6.1L3.1 9.4l6.2-.8Z\"/></svg> قيّم المنتج": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3 2.7 5.6 6.2.8-4.5 4.3 1.1 6.1L12 16.9l-5.5 2.9 1.1-6.1L3.1 9.4l6.2-.8Z\"/></svg> قيّم المنتج",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 16.5H2.8V13l2.3-5A1.6 1.6 0 0 1 6.6 7h10.8a1.6 1.6 0 0 1 1.5 1l2.3 5v3.5H19\"/><circle cx=\"7.3\" cy=\"16.5\" r=\"1.9\"/><circle cx=\"16.7\" cy=\"16.5\" r=\"1.9\"/><path d=\"M9.4 16.5h5.2M4.5 12.5h15\"/></svg> المركبات": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 16.5H2.8V13l2.3-5A1.6 1.6 0 0 1 6.6 7h10.8a1.6 1.6 0 0 1 1.5 1l2.3 5v3.5H19\"/><circle cx=\"7.3\" cy=\"16.5\" r=\"1.9\"/><circle cx=\"16.7\" cy=\"16.5\" r=\"1.9\"/><path d=\"M9.4 16.5h5.2M4.5 12.5h15\"/></svg> المركبات",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 16.5H2.8V13l2.3-5A1.6 1.6 0 0 1 6.6 7h10.8a1.6 1.6 0 0 1 1.5 1l2.3 5v3.5H19\"/><circle cx=\"7.3\" cy=\"16.5\" r=\"1.9\"/><circle cx=\"16.7\" cy=\"16.5\" r=\"1.9\"/><path d=\"M9.4 16.5h5.2M4.5 12.5h15\"/></svg> سيارات": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 16.5H2.8V13l2.3-5A1.6 1.6 0 0 1 6.6 7h10.8a1.6 1.6 0 0 1 1.5 1l2.3 5v3.5H19\"/><circle cx=\"7.3\" cy=\"16.5\" r=\"1.9\"/><circle cx=\"16.7\" cy=\"16.5\" r=\"1.9\"/><path d=\"M9.4 16.5h5.2M4.5 12.5h15\"/></svg> سيارات",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"5.5\" cy=\"16.5\" r=\"2.6\"/><circle cx=\"18.5\" cy=\"16.5\" r=\"2.6\"/><path d=\"M5.5 16.5h6.2l3.1-6.3h3.7\"/><path d=\"M13.6 6.8h2.9l2 9.7\"/><path d=\"M9.2 6.8h2.6l1.4 3.4\"/></svg> دراجات نارية": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"5.5\" cy=\"16.5\" r=\"2.6\"/><circle cx=\"18.5\" cy=\"16.5\" r=\"2.6\"/><path d=\"M5.5 16.5h6.2l3.1-6.3h3.7\"/><path d=\"M13.6 6.8h2.9l2 9.7\"/><path d=\"M9.2 6.8h2.6l1.4 3.4\"/></svg> دراجات نارية",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 8.5a6 6 0 0 0-12 0c0 6.5-2.5 7.5-2.5 7.5h17S18 15 18 8.5\"/><path d=\"M10.3 20.5a2 2 0 0 0 3.4 0\"/></svg> فعّل إشعار الموافقة على ملفك": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 8.5a6 6 0 0 0-12 0c0 6.5-2.5 7.5-2.5 7.5h17S18 15 18 8.5\"/><path d=\"M10.3 20.5a2 2 0 0 0 3.4 0\"/></svg> فعّل إشعار الموافقة على ملفك",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg> أضف صورة من أعمالك": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg> أضف صورة من أعمالك",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 3.3a2.6 2.6 0 0 1 3.7 3.7L7.6 20.1 2 21.5l1.4-5.6Z\"/></svg> عدّل بياناتي": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 3.3a2.6 2.6 0 0 1 3.7 3.7L7.6 20.1 2 21.5l1.4-5.6Z\"/></svg> عدّل بياناتي"
+};
+const arText=k=>AR_FIX[k]||k;
+const t=k=>lang==='ku'&&KU[k]?KU[k]:arText(k);
+function tr(r){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentNode.tagName==='SCRIPT')continue;if(n._o===undefined)n._o=n.nodeValue;const k=n._o.trim();n.nodeValue=lang==='ku'&&KU[k]?n._o.replace(k,KU[k]):arText(k)!==k?n._o.replace(k,arText(k)):n._o}}
+function trPh(r){var l=(r||document).querySelectorAll('[placeholder]');[].forEach.call(l,function(e){if(e._ph===undefined)e._ph=e.getAttribute('placeholder');var k=e._ph.trim();e.setAttribute('placeholder',lang==='ku'&&KU[k]?e._ph.replace(k,KU[k]):arText(k)!==k?e._ph.replace(k,arText(k)):e._ph)})}
 const money=u=>cur==='SYP'?Math.round(u*RATE).toLocaleString(lang==='ku'?'en-US':'ar-SY')+(lang==='ku'?' SYP':' ل.س'):'$'+(+u.toFixed(2)).toLocaleString('en-US');
 const find=id=>PRODUCTS.find(x=>x.id==id);
 $("#storeName").textContent=STORE;$("#fName").textContent=STORE;$("#yr").textContent=new Date().getFullYear();
@@ -1800,7 +1986,9 @@ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventLis
 /* ===== صور متحركة + أداء + لمسات ===== */
 const PAGE=24;let shown=PAGE,gridSig="";
 const RMo=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-if((navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4))document.documentElement.classList.add("lite");
+if((navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)){
+  document.documentElement.classList.add("lite");document.body.classList.add("lite");
+}
 addKU({'عرض المزيد':'Bêtir nîşan bide'});
 /* لإضافة صور لمنتج: imgs:["images/اسم.webp","images/اسم2.webp"] (صورة واحدة أو أكتر). بدون imgs بيظهر الإيموجي */
 function thumbHTML(p,big){
@@ -1944,12 +2132,13 @@ function spClose(){spKind='';if(spdlg.open)spdlg.close()}
 $("#spOk").onclick=spClose;spdlg.addEventListener('cancel',e=>{if(spKind==='load')e.preventDefault()});
 /* ===== الإعلانات: المستخدم بيرسل إعلانو وبيظهر بقسم مميّز عن المنتجات بعد المراجعة ===== */
 let ADS=[],ADS_READY=false,adc='all';
-const AD_CATS=['بيع','شراء','إيجار','خدمات','وظائف','أخرى'];
+const AD_CATS=['بيع','شراء','إيجار','بيت للايجار','خدمات','وظائف','أخرى'];
 const AD_ICO='<svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5v3a1 1 0 0 0 1 1H7l5.5 3.8V5.7L7 9.5H4.5a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6M18.6 6.5a7.5 7.5 0 0 1 0 11"/></svg>',AD_STAR='<svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg>',AD_PIN='<svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>',AD_CAM='<svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3.1L8.6 5.5h6.8L16.9 8H20a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13.2" r="3.4"/></svg>';
+const AD_HOME='<svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 11 8.5-7 8.5 7"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M10 20v-5.2h4V20"/></svg>';
 function adAgo(d){if(!d)return'';const n=Math.floor((Date.now()-new Date(d+'T12:00:00').getTime())/864e5);if(!(n>=0))return'';return n<1?L2('اليوم','Îro'):n===1?L2('أمس','Duh'):L2('منذ '+n+' أيام','Berî '+n+' rojan')}
 function adCard(a){const msg=encodeURIComponent(L2('مرحباً، بخصوص إعلانك "'+a.t+'" على '+STORE,'Silav, derbarê reklama te "'+a.t+'" li '+STORE)),wa=a.wa||a.ph;
   const imgs=a.im.length?`<div class="ad-im" data-adi="${esc(a.id)}">${a.im.map((u,k)=>`<img src="${esc(u)}" data-alt="${esc(altURL(u))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="imgFb(this)" data-k="${k}">`).join('')}</div>`:'';
-  return `<article class="ad${a.f?' ft':''}"><div class="ad-h"><span class="ad-tag">${AD_ICO} ${t('إعلان')}</span><span class="ad-cat">${esc(t(a.cat))}</span>${a.f?`<span class="ad-star">${AD_STAR} ${t('مميز')}</span>`:''}<small class="ad-d">${esc(adAgo(a.d))}</small></div><h3>${esc(a.t)}</h3><p class="ad-t">${esc(a.d2)}</p>${imgs}<div class="ad-m">${a.p>0?`<span class="ad-p">${money(a.p)}</span>`:''}${a.c?`<span class="vtag">${AD_PIN} ${esc(a.c)}</span>`:''}</div><div class="acts">${a.ph?`<a class="btn call" href="tel:+${intl(a.ph)}">${t('اتصال')}</a>`:''}<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${intl(wa||a.ph)}?text=${msg}">${t('واتساب')}</a></div></article>`}
+  return `<article class="ad${a.f?' ft':''}"><div class="ad-h"><span class="ad-tag">${AD_ICO} ${t('إعلان')}</span><span class="ad-cat">${esc(t(a.cat))}</span>${a.f?`<span class="ad-star">${AD_STAR} ${t('مميز')}</span>`:''}<small class="ad-d">${esc(adAgo(a.d))}</small></div><h3>${esc(a.t)}</h3><p class="ad-t">${esc(a.d2)}</p>${imgs}<div class="ad-m">${a.p>0?`<span class="ad-p">${money(a.p)}</span>`:''}${a.c?`<span class="vtag">${AD_PIN} ${esc(a.c)}</span>`:''}${a.loc?`<span class="ad-loc">${AD_HOME} ${esc(a.loc)}</span>`:''}</div><div class="acts">${a.ph?`<a class="btn call" href="tel:+${intl(a.ph)}">${t('اتصال')}</a>`:''}<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${intl(wa||a.ph)}?text=${msg}">${t('واتساب')}</a></div></article>`}
 function ads(){const cats=[['all','الكل']].concat(AD_CATS.map(c=>[c,c]));
   $("#adcats").innerHTML=cats.map(([k,l])=>`<button class="chip" aria-pressed="${adc===k}" data-ac="${esc(k)}">${l}</button>`).join('');
   const l=ADS.filter(a=>adc==='all'||a.cat===adc);
@@ -1960,14 +2149,14 @@ $("#adlist").onclick=e=>{const im=e.target.closest(".ad-im img");if(!im)return;c
 (function(){
   if(!SHEET_URL)return;
   const K='sheetAds',mk=r=>{const tt=String(r.title||'').trim().slice(0,80);if(!tt)return null;
-    return{id:String(r.id||''),t:tt,cat:String(r.cat||'أخرى').slice(0,20),d2:String(r.desc||'').slice(0,400),p:Number(r.price)||0,c:String(r.city||'').slice(0,40),ph:String(r.phone||'').replace(/[^\d+]/g,'').slice(0,16),wa:String(r.wa||'').replace(/[^\d+]/g,'').slice(0,16),im:String(r.images||'').split(/[\s,]+/).map(u=>imgURL(u,900)).filter(Boolean).slice(0,3),d:String(r.date||'').slice(0,10),f:r.featured===true||/^(نعم|yes|1|true)$/i.test(String(r.featured||''))}};
+    return{id:String(r.id||''),t:tt,cat:String(r.cat||'أخرى').slice(0,20),d2:String(r.desc||'').slice(0,400),p:Number(r.price)||0,c:String(r.city||'').slice(0,40),ph:String(r.phone||'').replace(/[^\d+]/g,'').slice(0,16),wa:String(r.wa||'').replace(/[^\d+]/g,'').slice(0,16),im:String(r.images||'').split(/[\s,]+/).map(u=>imgURL(u,900)).filter(Boolean).slice(0,3),d:String(r.date||'').slice(0,10),f:r.featured===true||/^(نعم|yes|1|true)$/i.test(String(r.featured||'')),loc:String(r.loc||'').slice(0,80)}};
   try{const c=JSON.parse(localStorage.getItem(K)||'null');if(Array.isArray(c))ADS=c}catch(e){}
   fetch(SHEET_URL+(SHEET_URL.includes('?')?'&':'?')+'ads=1').then(r=>r.json()).then(d=>{if(!d||!Array.isArray(d.ads))return;ADS=d.ads.map(mk).filter(Boolean);try{localStorage.setItem(K,JSON.stringify(ADS))}catch(e){}}).catch(()=>{}).then(()=>{ADS_READY=true;if(view==='ads')ads()})
 })();
 (function(){
   const adlg=$("#adlg");let AS=[];
   const prev=()=>{$("#adPrev").innerHTML=AS.length?AS.map(u=>`<span class="av sq ld"><img src="${u}" alt=""></span>`).join(''):`<span class="av sq"><b style="font-weight:400">${AD_CAM}</b></span>`};
-  function openAd(){['#adt','#add','#adp','#adph','#adn'].forEach(i=>$(i).value='');$("#adcat").selectedIndex=0;$("#adcy").innerHTML=cityOpts(false);$("#adf").value='';AS=[];prev();$("#aderr").textContent='';$("#adsend").disabled=false;
+  function openAd(){['#adt','#add','#adp','#adph','#adn','#adloc'].forEach(i=>$(i).value='');$("#adcat").selectedIndex=0;const syncLoc=()=>{$("#adLocWrap").hidden=$("#adcat").value!=='بيت للايجار'};$("#adcat").onchange=syncLoc;syncLoc();$("#adcy").innerHTML=cityOpts(false);$("#adf").value='';AS=[];prev();$("#aderr").textContent='';$("#adsend").disabled=false;
     try{const i=JSON.parse(localStorage.getItem('info')||'null');if(i&&i.ph)$("#adph").value=i.ph;if(i&&i.fn)$("#adn").value=i.fn}catch(e){}
     tr(adlg);adlg.showModal()}
   window.openAd=openAd;
@@ -1985,13 +2174,14 @@ $("#adlist").onclick=e=>{const im=e.target.closest(".ad-im img");if(!im)return;c
     let dev='';try{dev=localStorage.getItem('dev')||('d'+Math.random().toString(36).slice(2,10));localStorage.setItem('dev',dev)}catch(e){}
     try{if(window.OS&&'Notification' in window&&Notification.permission==='default')await OS.Notifications.requestPermission();osLogin(ph)}catch(e){}
     spShow('load',t('جاري إرسال إعلانك…'),AS.length?t('رفع الصور ممكن ياخد لحظات.'):'');
-    try{const r=await postJSON({action:'sendad',title:title,cat:$("#adcat").value,desc:desc,price:price,city:$("#adcy").value,phone:ph,name:$("#adn").value.trim(),dev:dev,photos:AS});
+    try{const r=await postJSON({action:'sendad',title:title,cat:$("#adcat").value,loc:$("#adcat").value==='بيت للايجار'?$("#adloc").value.trim().slice(0,80):'',desc:desc,price:price,city:$("#adcy").value,phone:ph,name:$("#adn").value.trim(),dev:dev,photos:AS});
       if(r&&r.ok){adlg.close();spShow('ok',t('وصل إعلانك'),t('وصل إعلانك لصاحب المتجر، وبيظهر بقسم الإعلانات بعد المراجعة. بيوصلك إشعار لما نوافق عليه.'))}
       else{spClose();er.textContent=errMsg(r&&r.error,r&&r.msg)}}
     catch(e){spClose();er.textContent=t('ما قدرنا نتأكد إنو الطلب وصل. تأكد من الإنترنت وجرّب مرة تانية.')}
     finally{b.disabled=false}};
 })();
 addKU({'الإعلانات':'Reklam','إعلان':'Reklam','مميز':'Taybet','أرسل إعلانك':'Reklama xwe bişîne','أرسل إعلان':'Reklamek bişîne','أرسل الإعلان':'Reklamê bişîne','بيع':'Firotin','شراء':'Kirîn','إيجار':'Kirê','خدمات':'Xizmet','وظائف':'Kar','أخرى':'Yên din','القسم':'Beş','عنوان الإعلان':'Sernavê reklamê','تفاصيل الإعلان':'Hûrguliyên reklamê','رقم التواصل (هاتف وواتساب)':'Hejmara têkiliyê (telefon û WhatsApp)','اسمك (اختياري)':'Navê te (bijare)','اختر حتى 3 صور (اختياري)':'Heta 3 wêneyan hilbijêre (bijare)','صور واضحة بتزيد الاهتمام بإعلانك.':'Wêneyên zelal eleqeyê zêde dikin.','إعلانك بيظهر بقسم الإعلانات بعد ما نراجعو. ما لازم تسجّل ملف.':'Reklama te piştî nirxandina me di beşa reklaman de xuya dibe. Pêdivî bi tomarkirina profîlê tune.','الإعلانات من المستخدمين ومو من المتجر. شراء المنتجات بيتم عن طريق المتجر بس، أما الإعلانات فالتواصل فيها مباشر مع صاحب الإعلان — تأكد قبل ما تدفع أي مبلغ.':'Reklam ji bikarhêneran in, ne ji firoşgehê. Kirîna hilberan tenê bi riya firoşgehê ye, lê di reklaman de têkilî rasterast bi xwediyê reklamê re ye — berî ku tu pereyekî bidî piştrast be.','بيع، شراء، إيجار، وظائف… بقسم الإعلانات':'Firotin, kirîn, kirê, kar… di beşa reklaman de','اكتب عنوان للإعلان.':'Sernavekî ji reklamê re binivîse.','اكتب تفاصيل الإعلان (10 أحرف على الأقل).':'Hûrguliyên reklamê binivîse (herî kêm 10 tîp).','جاري إرسال إعلانك…':'Reklama te tê şandin…','رفع الصور ممكن ياخد لحظات.':'Barkirina wêneyan dibe ku demekê bigire.','وصل إعلانك':'Reklama te gihîşt','وصل إعلانك لصاحب المتجر، وبيظهر بقسم الإعلانات بعد المراجعة. بيوصلك إشعار لما نوافق عليه.':'Reklama te gihîşt xwediyê firoşgehê û piştî nirxandinê di beşa reklaman de xuya dibe. Dema em erê bikin agahdarî ji te re tê.','ما قدرنا نتأكد إنو الطلب وصل. تأكد من الإنترنت وجرّب مرة تانية.':'Em nikarin piştrast bikin ku ferman gihîşt. Înternetê kontrol bike û dîsa biceribîne.','ما في إعلانات حالياً. كن أول من يرسل إعلان!':'Niha reklam tune ne. Yekem be ku reklamekê dişîne!','جاري إرسال طلبك…':'Daxwaza te tê şandin…','لا تسكّر الصفحة لحظات.':'Rûpelê ji bo çend kêliyan negire.','وصل طلبك':'Daxwaza te gihîşt','وصل طلب حذف ملفك لصاحب المتجر. رح يراجعو، وبتوصلك رسالة التأكيد بإشعار على جوالك.':'Daxwaza jêbirina profîla te gihîşt xwediyê firoşgehê. Ew ê binirxîne û peyama piştrastkirinê bi agahdariyê li ser telefona te tê.','فعّل إشعارات المتصفح حتى توصلك رسالة التأكيد، وإلا بنتواصل معك على واتساب.':'Agahdariyên geroka xwe çalak bike da ku peyama piştrastkirinê bigihîje te, wekî din em ê bi WhatsApp têkilî bi te re bikin.','تمام':'Baş e'});
+addKU({'بيت للايجار':'Xanî kirêkirinê','موقع البيت (اختياري)':'Cihê xanî (bijare)','مثال: قرب السوق، الدرباسية':'Mînak: nêzî sûkê, Derbasiyê'});
 addKU({'جميع الحقوق محفوظة':'Hemû maf parastî ne'});
 addKU({'تقييمات العملاء':'Nirxandinên xerîdaran','ما في تقييمات لسا. كن أول من يقيّم!':'Hêj nirxandin tune. Yekem tu binirxîne!','<svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.2.8-4.5 4.3 1.1 6.1L12 16.9l-5.5 2.9 1.1-6.1L3.1 9.4l6.2-.8Z"/></svg> قيّم المنتج':'<svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.2.8-4.5 4.3 1.1 6.1L12 16.9l-5.5 2.9 1.1-6.1L3.1 9.4l6.2-.8Z"/></svg> Hilberê binirxîne','تقييمك':'Nirxandina te','اسمك (اختياري)':'Navê te (bijare)','رأيك بالمنتج (اختياري)':'Ramana te li ser hilberê (bijare)','أرسل التقييم':'Nirxandinê bişîne','اختر عدد النجوم.':'Hejmara steyrkan hilbijêre.','شكراً لتقييمك ✓':'Spas ji bo nirxandina te ✓','شكراً! تقييمك بيظهر بعد المراجعة ✓':'Spas! Nirxandina te piştî kontrolê xuya dibe ✓','زبون':'Xerîdar','زيارة المحل':'Serdana dikanê','منتجات مشابهة':'Hilberên mîna wê'});
 addKU({'أضف صور من أعمالك':'Wêneyên karên xwe zêde bike','اختر حتى 3 صور':'Heta 3 wêneyan hilbijêre','صور واضحة من شغلك أو من منتجات محلك (3 صور كحد أقصى كل مرة).':'Wêneyên zelal ji karê xwe an ji hilberên dikana xwe (herî zêde 3 wêne her car).','ارفع الصور':'Wêneyan bar bike','جاري الرفع':'Tê barkirin','انضافت الصور ✓':'Wêne hatin zêdekirin ✓','انضافت بعض الصور':'Hin wêne hatin zêdekirin','اخترنا أول 3 صور بس.':'Tenê 3 wêneyên pêşî hatin hilbijartin.'});
@@ -2508,7 +2698,7 @@ addKU({'الرئيسية':'Sereke','المفضلة':'Bijare','النشر':'Weşa
 /* ===== حركات الواجهة المطوّرة (إضافة فقط — لا تمسّ الطلبات ولا الإشعارات) ===== */
 (function(){
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-var LITE=document.body.classList.contains("lite");
+var LITE=document.documentElement.classList.contains("lite")||document.body.classList.contains("lite");
 /* ترجمة نصوص قسم الخريطة وخانات المنتجات إلى الكورمانجية */
 addKU({'منوصّل لكل مدن الحسكة':'Em digihînin hemû bajarên Hesekê','توصيل لباب البيت لكل مدينة بالمحافظة — اطلب ونحن نوصلك.':'Gihandin heta ber deriyê malê ji her bajarekî parêzgehê — ferman bide, em digihînin te.','مركز الانطلاق':'Xala destpêkê','مدن التوصيل':'Bajarên gihandinê','مسارات التوصيل':'Rêyên gihandinê','طلبات الزبائن':'Daxwazên mişteriyan','طلب':'Daxwaz','سري كانية':'Serê Kaniyê','التصنيف':'Beş','اختر حتى 6 صور':'Heta 6 wêneyan hilbijêre','اخترنا أول 6 صور بس.':'Tenê 6 wêneyên pêşî hatin hilbijartin.','وصلت للحد الأقصى للإعلانات. احذف إعلان قديم.':'Gihîşt sînorê herî zêde yê îlanan. Îlaneke kevn jê bibe.'});
 var hd=document.querySelector("header"),sp=document.getElementById("scrollProgress");
@@ -2538,18 +2728,19 @@ var ph=0;
 setInterval(function(){ph=ph?0:1;labs.forEach(function(l){
   var nm=CITYN[+l.getAttribute("data-ci")];if(!nm||!nm[ph])return;
   l.textContent=nm[ph];
-  if(l.animate){try{l.animate([{opacity:0,transform:"translateY(7px)"},{opacity:1,transform:"none"}],{duration:550,easing:"ease-out"})}catch(e){}}
+  l.style.opacity="0";l.style.transform="translateY(7px)";
+  setTimeout(function(){l.style.opacity="1";l.style.transform="none"},30);
 });},3600);
 /* القافلة: دراجة ووراها شاحنة بفاصل 1.6 ثانية، تتوقفان عند كل مدينة */
 var tour=cov.querySelector(".map-tour"),bike=cov.querySelector(".map-bike"),truck=cov.querySelector(".map-truck");
 if(tour&&bike&&truck&&tour.getTotalLength){
   var L=tour.getTotalLength();
   var citiesEl=[].slice.call(cov.querySelectorAll(".map-city"));
-  var ORDER=["درباسية","سري كانية","تل تمر","الحسكة","ديرك","رميلان","تربسبية","قامشلو","عامودا"];
+  /* نستخدم data-ci لا نص التسمية حتى لا يتوقف التحريك عند تبديل اللغة أو تقليب أسماء المدن */
+  var ORDER=[1,0,7,8,6,5,4,3,2];
   var stops=[];
-  ORDER.forEach(function(nm){var li=-1;
-    labs.forEach(function(l){if(l.textContent.trim()===nm)li=+l.getAttribute("data-ci")});
-    if(li<0||!citiesEl[li])return;
+  ORDER.forEach(function(li){
+    if(!citiesEl[li])return;
     var dot=citiesEl[li].querySelector(".map-dot");if(!dot)return;
     var px=+dot.getAttribute("cx"),py=+dot.getAttribute("cy"),best=0,bd=1e18;
     for(var s=0;s<=360;s++){var at=L*s/360,pt=tour.getPointAtLength(at),dx=pt.x-px,dy=pt.y-py,d=dx*dx+dy*dy;if(d<bd){bd=d;best=at}}
@@ -2576,6 +2767,30 @@ if(tour&&bike&&truck&&tour.getTotalLength){
     (function frame(now){var t=now-t0;place(bike,segAt(t));place(truck,segAt(t-1600));requestAnimationFrame(frame)})(t0);
   }
 }
+/* طلبات الزبائن: أشخاص يتكلمون بالهاتف ويتحركون نحو مركز الانطلاق بمحرك JS يعمل في Safari/iOS */
+var reqs=[].slice.call(cov.querySelectorAll(".map-req"));
+  if(reqs.length){
+    var r0=performance.now();
+    (function reqFrame(now){
+      var t=now-r0;
+      reqs.forEach(function(g){
+        var a=g.getAttribute("data-from").split(" ").map(Number),
+            b=g.getAttribute("data-to").split(" ").map(Number),
+            dur=+g.getAttribute("data-dur")||8000,
+            dly=+g.getAttribute("data-delay")||0,
+            raw=t-dly;
+        if(raw<0){g.style.opacity="0";return}
+        var p=(raw%dur)/dur,e=p*p*(3-2*p),
+            x=a[0]+(b[0]-a[0])*e,
+            y=a[1]+(b[1]-a[1])*e-Math.sin(p*Math.PI)*14,
+            sc=.9+.12*Math.sin(p*Math.PI),
+            op=Math.max(0,Math.min(1,p*9,(1-p)*8));
+        g.setAttribute("transform","translate("+x.toFixed(1)+" "+y.toFixed(1)+") scale("+sc.toFixed(2)+")");
+        g.style.opacity=op.toFixed(2);
+      });
+      requestAnimationFrame(reqFrame);
+    })(r0);
+  }
 },2900);
 })();
 </script>

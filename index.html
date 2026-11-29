@@ -956,6 +956,34 @@ dialog.spd{width:min(360px,calc(100% - 28px));text-align:center}
 .sp-ic .spin{width:34px;height:34px;border:3px solid rgba(127,127,127,.28);border-top-color:var(--brand);border-radius:50%;animation:spr .8s linear infinite}
 @keyframes spck{to{stroke-dashoffset:0}}@keyframes spr{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.sp-ic.ok path{animation:none;stroke-dashoffset:0}.sp-ic .spin{animation-duration:2s}}
+
+/* ===== لمسة نهائية 2026-11: أشكال وأنيميشن عصري (إضافة فقط — بلا مساس بالمنطق) ===== */
+:root{--focus-ring:color-mix(in srgb,var(--accent) 55%,transparent)}
+/* الحقول: شكل زجاجي + توهج عند التركيز + اهتزاز لطيف عند الإدخال غير الصالح */
+input,select,textarea{transition:border-color .22s,box-shadow .22s,background .22s,transform .18s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--focus-ring),inset 0 1px 0 rgba(255,255,255,.45);background:color-mix(in srgb,var(--card) 78%,transparent)}
+input:user-invalid,select:user-invalid,textarea:user-invalid{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.16);animation:fieldShake .34s ease}
+@keyframes fieldShake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}100%{transform:none}}
+/* الأزرار: تركيز مرئي وارتداد ناعم */
+button:focus-visible{outline:none;box-shadow:0 0 0 4px var(--focus-ring),0 8px 20px rgba(8,30,26,.14)}
+.send,.big,.cartbtn,.add{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .25s,filter .25s}
+/* الصور: تكبير داخلي عند المرور */
+.card .thumb img,.pc-i img,.gal img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .thumb img,.pc:hover .pc-i img,.gal .g:hover img{transform:scale(1.06)}
+/* تتبّع الطلبات: خط واصل متدرّج ونقطة نابضة للحالة الحالية */
+.tl{position:relative}
+.tl::before{content:"";position:absolute;inset-inline-start:6px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--brand),var(--line));opacity:.55}
+.tl li{position:relative;z-index:1}
+.tl li.done::before{animation:stepPop .45s cubic-bezier(.2,.8,.2,1) backwards}
+.tl li.now::before{animation:stepPulse 1.8s ease-out infinite}
+@keyframes stepPop{from{transform:scale(.2);opacity:0}}
+@keyframes stepPulse{0%{box-shadow:0 0 0 0 rgba(240,138,60,.45)}70%{box-shadow:0 0 0 9px rgba(240,138,60,0)}100%{box-shadow:0 0 0 0 rgba(240,138,60,0)}}
+/* انتقال سلس عند تبديل الوضع الليلي */
+body,header,.card,.chip,.tile,.pro,.seg,aside,dialog{transition:background-color .35s,border-color .35s,color .35s}
+@media (prefers-reduced-motion:reduce){
+  input,select,textarea,.send,.big,.cartbtn,.add,.card .thumb img,.pc-i img,.gal img,body,header,.card,.chip,.tile,.pro,.seg,aside,dialog{transition:none}
+  input:user-invalid,select:user-invalid,textarea:user-invalid,.tl li.done::before,.tl li.now::before{animation:none}
+}
 </style>
 </head>
 <body>

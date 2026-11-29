@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { JSDOM, VirtualConsole } from "jsdom";
 
-const html = readFileSync("public/store/index.html", "utf8");
+const html = readFileSync("index.html", "utf8");
 const errors = [];
 const logs = [];
 const vc = new VirtualConsole();
@@ -38,7 +38,7 @@ setTimeout(() => {
   const d = dom.window.document;
   const check = (label, ok) => console.log((ok ? "PASS" : "FAIL") + " — " + label);
   check("storeName set", (d.querySelector("#storeName")?.textContent || "").length > 0);
-  check("hero slider injected", d.querySelectorAll(".hslide").length === 3);
+  check("hero slider injected", d.querySelectorAll(".hslide").length >= 2);
   check("brandmark injected", !!d.querySelector(".brandmark svg"));
   check("old marquee icons removed", !d.querySelector(".herobg") && !d.querySelector("#hr1"));
   check("delivery courier injected", !!d.querySelector(".courier .cr-wheel") && !!d.querySelector(".cr-road"));

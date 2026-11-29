@@ -1,12 +1,12 @@
 /* =============================================================
    smoke-store.mjs — اختبار دخان للنسخة المعدّلة من المتجر
-   يشغّل public/mystore/index.html داخل jsdom مع محاكاة ردود
+   يشغّل index.html داخل jsdom مع محاكاة ردود
    Google Sheet، ويتأكد من التعديلات الثلاثة + سلامة الطلبات.
    ============================================================= */
 import { readFileSync } from "node:fs";
 import { JSDOM, VirtualConsole } from "jsdom";
 
-const html = readFileSync("public/mystore/index.html", "utf8");
+const html = readFileSync("index.html", "utf8");
 const errors = [];
 const vc = new VirtualConsole();
 vc.on("jsdomError", (e) => errors.push("jsdomError: " + e.message));

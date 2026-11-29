@@ -119,6 +119,7 @@ input,select,textarea{background:var(--field);border:1px solid var(--glass-line)
 footer{border-top-color:var(--glass-line)}
 body::after{content:"";position:fixed;inset:0;background:rgba(10,25,22,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
 body:has(aside.open)::after{opacity:1;pointer-events:auto}
+html:has(dialog[open]),body:has(dialog[open]){overflow:hidden}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .thumb{filter:brightness(.88)}}
 :root[data-theme="dark"] .thumb{filter:brightness(.88)}
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){header,.card,aside,.sum,.chip,.trust span{background:var(--card)}}
@@ -663,7 +664,7 @@ aside{border-radius:28px}
   animation:crRide 15s cubic-bezier(.45,.05,.55,.95) infinite;
   filter:drop-shadow(0 10px 14px rgba(4,18,15,.3))}
 .courier svg{display:block;width:100%;height:auto}
-@keyframes crRide{0%{transform:translateX(104vw)}62%{transform:translateX(-240px)}100%{transform:translateX(-240px)}}
+@keyframes crRide{0%{transform:translateX(104vw);opacity:0}6%,92%{opacity:1}100%{transform:translateX(-115%);opacity:0}}
 .cr-road{position:absolute;bottom:12px;inset-inline:5%;height:3px;border-radius:2px;z-index:1;
   background:repeating-linear-gradient(90deg,color-mix(in srgb, var(--ink) 34%, transparent) 0 26px, transparent 26px 46px);
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
@@ -733,7 +734,7 @@ aside{border-radius:28px}
 /* قافلة الدراجة والشاحنة تتنقل بين المدن */
 .map-tour{fill:none;stroke:color-mix(in srgb, var(--brand) 42%, transparent);stroke-width:1.8;stroke-dasharray:3 8;stroke-linecap:round;opacity:0;animation:tourIn 1.4s ease-out 1.6s forwards}
 @keyframes tourIn{to{opacity:.55}}
-.map-bike,.map-truck{filter:drop-shadow(0 2.5px 2.5px rgba(4,18,15,.45))}
+.map-bike,.map-truck{filter:drop-shadow(0 2.5px 2.5px rgba(4,18,15,.45));transition:opacity .8s ease}
 .mv-bob{animation:mvBob .8s ease-in-out infinite}
 .mv-bob.tb{animation-delay:-.4s}
 @keyframes mvBob{50%{transform:translateY(-1.1px)}}
@@ -745,6 +746,11 @@ aside{border-radius:28px}
 .mkey.hub{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent)}
 .mkey.city{background:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent)}
 .mkey.route{width:22px;height:0;border-radius:0;border-top:2.5px dashed color-mix(in srgb, var(--accent) 80%, transparent)}
+.map-req{animation:reqFly var(--d,8s) linear var(--delay,0s) infinite}
+.map-req circle{fill:var(--accent);stroke:color-mix(in srgb,var(--bgA) 80%,#fff);stroke-width:1.4}
+.map-req text{font-size:12px;font-weight:700;fill:var(--accent);text-anchor:middle}
+@keyframes reqFly{0%{opacity:0;transform:translate(0,0) scale(.6)}12%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(1)}}
+.mkey.req{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
 
 /* ============ 16) ظهور العناصر عند التمرير ============ */
 .rv{opacity:0;transform:translateY(22px) scale(.985)}
@@ -774,7 +780,7 @@ footer::before{content:"";position:absolute;top:0;inset-inline:10%;height:1px;ba
 .lite .map-ring,.lite .map-van,.lite .map-hubico,.lite .mapico,.lite .mv-bob{animation:none}
 .lite .map-ring{opacity:0}
 .lite .map-tour{opacity:.55;animation:none}
-.lite .map-bike,.lite .map-truck{display:none}
+.lite .map-bike,.lite .map-truck,.lite .map-req{display:none}
 .lite .map-label{opacity:1}
 @media (prefers-reduced-motion:reduce){
   .hslide,.brandmark,.bm-bag,.bm-spark,.badge,.pp-cover,#bell[data-n]::after,
@@ -788,7 +794,7 @@ footer::before{content:"";position:absolute;top:0;inset-inline:10%;height:1px;ba
   .map-ring,.map-van,.map-hubico,.mapico,.mv-bob{animation:none!important}
   .map-ring,.map-van{opacity:0}
   .map-tour{opacity:.55;animation:none!important}
-  .map-bike,.map-truck{display:none}
+  .map-bike,.map-truck,.map-req{display:none}
   .map-label{opacity:1;animation:none!important}
 }
 /* ============ 20.5) الشريط السفلي: الرئيسية / المفضلة / النشر / ملفي ============ */
@@ -1112,12 +1118,14 @@ body,header,.card,.chip,.tile,.pro,.seg,aside,dialog{transition:background-color
       <g class="map-routes"><path class="map-route" style="--rd:0.90s" d="M250 92 Q180 84 120 118" marker-end="url(#mapArrow)"/><path class="map-route" style="--rd:1.18s" d="M250 92 Q325 56 405 80" marker-end="url(#mapArrow)"/><path class="map-route" style="--rd:1.32s" d="M250 92 Q420 46 565 88" marker-end="url(#mapArrow)"/><path class="map-route" style="--rd:1.46s" d="M250 92 Q470 60 648 112" marker-end="url(#mapArrow)"/><path class="map-route" style="--rd:1.60s" d="M250 92 Q520 56 704 100" marker-end="url(#mapArrow)"/><path class="map-route" style="--rd:1.74s" d="M250 92 Q560 64 738 138" marker-end="url(#mapArrow)"/><path class="map-route" style="--rd:1.88s" d="M250 92 Q200 180 230 268" marker-end="url(#mapArrow)"/><path class="map-route" style="--rd:2.02s" d="M250 92 Q262 248 350 385" marker-end="url(#mapArrow)"/></g>
       <g class="map-city" style="--cd:0.90s"><circle class="map-ring" cx="120" cy="118" r="10"/><circle class="map-dot" cx="120" cy="118" r="5"/></g><text class="map-label" style="--cd:0.90s" data-ci="0" x="120" y="148" text-anchor="middle">سري كانية</text><g class="map-city" style="--cd:1.04s"><circle class="map-ring hubring" cx="250" cy="92" r="11"/><circle class="map-dot hub" cx="250" cy="92" r="6.5"/><g class="map-hubico" transform="translate(243 66)"><path d="M2 3h10l-.9 8.6a1.5 1.5 0 0 1-1.5 1.4H4.4a1.5 1.5 0 0 1-1.5-1.4Z" fill="#f08a3c"/><path d="M4.6 3V1.9a2.4 2.4 0 0 1 4.8 0V3" stroke="#f08a3c" stroke-width="1.6" fill="none"/></g></g><text class="map-label hub" style="--cd:1.04s" data-ci="1" x="250" y="60" text-anchor="middle">درباسية</text><g class="map-city" style="--cd:1.18s"><circle class="map-ring" cx="405" cy="80" r="10"/><circle class="map-dot" cx="405" cy="80" r="5"/></g><text class="map-label" style="--cd:1.18s" data-ci="2" x="405" y="110" text-anchor="middle">عامودا</text><g class="map-city" style="--cd:1.32s"><circle class="map-ring" cx="565" cy="88" r="10"/><circle class="map-dot" cx="565" cy="88" r="5"/></g><text class="map-label" style="--cd:1.32s" data-ci="3" x="565" y="118" text-anchor="middle">قامشلو</text><g class="map-city" style="--cd:1.46s"><circle class="map-ring" cx="648" cy="112" r="10"/><circle class="map-dot" cx="648" cy="112" r="5"/></g><text class="map-label" style="--cd:1.46s" data-ci="4" x="648" y="142" text-anchor="middle">تربسبية</text><g class="map-city" style="--cd:1.60s"><circle class="map-ring" cx="704" cy="100" r="10"/><circle class="map-dot" cx="704" cy="100" r="5"/></g><text class="map-label" style="--cd:1.60s" data-ci="5" x="708" y="74" text-anchor="middle">رميلان</text><g class="map-city" style="--cd:1.74s"><circle class="map-ring" cx="738" cy="138" r="10"/><circle class="map-dot" cx="738" cy="138" r="5"/></g><text class="map-label" style="--cd:1.74s" data-ci="6" x="742" y="168" text-anchor="middle">ديرك</text><g class="map-city" style="--cd:1.88s"><circle class="map-ring" cx="230" cy="268" r="10"/><circle class="map-dot" cx="230" cy="268" r="5"/></g><text class="map-label" style="--cd:1.88s" data-ci="7" x="230" y="298" text-anchor="middle">تل تمر</text><g class="map-city" style="--cd:2.02s"><circle class="map-ring" cx="350" cy="385" r="10"/><circle class="map-dot" cx="350" cy="385" r="5"/></g><text class="map-label" style="--cd:2.02s" data-ci="8" x="350" y="415" text-anchor="middle">الحسكة</text>
       <g class="map-convoy"><path class="map-tour" d="M250 92 Q180 84 120 118 Q150 200 230 268 Q270 340 350 385 C500 470 700 380 738 138 Q720 108 704 100 Q676 100 648 112 Q606 92 565 88 Q485 62 405 80 Q325 62 250 92"/><g class="map-bike" style="opacity:0"><g class="mv-bob"><circle cx="-7" cy="5.5" r="3.2" fill="#22302c" stroke="#58c2b0" stroke-width="1.4"/><circle cx="7.5" cy="5.5" r="3.2" fill="#22302c" stroke="#58c2b0" stroke-width="1.4"/><path d="M-7 5.5 -2.5-1.5H3l3.5 4.5M5.5-1.5 7-4.5" stroke="#0f4c45" stroke-width="2.3" fill="none" stroke-linecap="round"/><rect x="-12" y="-9" width="7.6" height="7" rx="1.8" fill="#f4a261" stroke="#b8632a" stroke-width="1.2"/><circle cx="1.8" cy="-7.6" r="2.7" fill="#f7f3ea" stroke="#c9c2b2" stroke-width="1.1"/><path d="M-1.8-4.6 1.6-5.6 4.6-2.2" stroke="#f08a3c" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></g><g class="map-truck" style="opacity:0"><g class="mv-bob tb"><rect x="-13" y="-8.5" width="15.5" height="11.5" rx="2" fill="#f4a261" stroke="#b8632a" stroke-width="1.3"/><rect x="-9.5" y="-6" width="6.6" height="5.4" rx="1.2" fill="#0f4c45"/><path d="M2.8 3V-4.2q0-1.6 1.6-1.6h3q1.2 0 1.9 1l1.7 2.7q.7 1 .7 2.1V3Z" fill="#14655a"/><path d="M5.4-4.4h2.2l1.3 2.1H5.4Z" fill="#bfe6f3"/><circle cx="-7.5" cy="5" r="3.1" fill="#22302c" stroke="#58c2b0" stroke-width="1.4"/><circle cx="7" cy="5" r="3.1" fill="#22302c" stroke="#58c2b0" stroke-width="1.4"/></g></g></g>
+      <g class="map-requests" aria-hidden="true"><g transform="translate(565 88)"><g class="map-req" style="--dx:-315px;--dy:4px;--d:7s;--delay:1.2s"><circle r="5"/><text y="-9">طلب</text></g></g><g transform="translate(704 100)"><g class="map-req" style="--dx:-454px;--dy:-8px;--d:9s;--delay:4s"><circle r="5"/><text y="-9">طلب</text></g></g><g transform="translate(738 138)"><g class="map-req" style="--dx:-488px;--dy:-46px;--d:8s;--delay:6.5s"><circle r="5"/><text y="-9">طلب</text></g></g></g>
     </svg>
   </div>
   <div class="maplegend">
     <span class="mlg"><i class="mkey hub"></i>مركز الانطلاق</span>
     <span class="mlg"><i class="mkey city"></i>مدن التوصيل</span>
     <span class="mlg"><i class="mkey route"></i>مسارات التوصيل</span>
+    <span class="mlg"><i class="mkey req"></i>طلبات الزبائن</span>
   </div>
 </section>
 <main>
@@ -1477,6 +1485,7 @@ const KU={'متجري':'Firoşgeha min','السلة':'Selik','ل.س':'SYP','من
 Object.assign(KU,{'المنتجات':'Hilber','الخدمات وأصحاب المهن':'Xizmet û xwediyên pîşeyan','اطلب خدمة':'Xizmetekê bixwaze','سجّل كصاحب مهنة أو محل':'Wekî xwediyê pîşeyê an dikanê tomar bibe','اختر مهنة لعرض الأرقام':'Pîşeyekê hilbijêre da ku hejmaran bibînî','ما في أصحاب مهن مسجلين بهالقسم حالياً.':'Niha di vê pîşeyê de usta tomar nebûne.','إذا بتشتغل بهالمهنة، سجّل رقمك':'Ger tu di vê pîşeyê de dixebitî, hejmara xwe tomar bike','اتصال':'Telefon','واتساب':'WhatsApp','المهنة':'Pîşe','الاسم':'Nav','الاسم أو اسم المحل':'Nav an navê dikanê','وصف الشغل المطلوب':'Danasîna karê pêwîst','نبذة قصيرة (اختياري)':'Danasînek kurt (bi dilê xwe)','أرسل عبر واتساب':'Bi WhatsApp bişîne','سيفتح واتساب برسالة جاهزة، وتضغط إرسال.':'WhatsApp bi peyamek amade vedibe, tu tenê dikî Send.','اكتب اسمك.':'Navê xwe binivîse.','اكتب وصف الشغل المطلوب.':'Karê pêwîst binivîse.','معلم صحية':'Ustayê lûleyan','معلم كهرباء':'Ustayê elektrîkê','معلم بناء':'Ustayê avahiyê','معلم دهان':'Ustayê boyaxê','معلم زريقة':'Ustayê zirîqê','معلم حداد':'Ustayê hesinkar','محلات تجارية':'Dikanên bazirganî','كهرباء':'Elektrîk','صحية':'Tesîsat','قرطاسية':'Amûrên nivîsarê','عدة وأدوات':'Alav û amûr','دهان':'Boyax','كبل كهرباء نحاس 2.5 مم':'Kabloya elektrîkê ya sifir 2.5 mm','لفة 100 متر':'Pelek 100 metre','قاطع كهرباء 16 أمبير':'Qutkera elektrîkê 16 amper','قطعة واحدة':'Perçek','خلاط حمام':'Mixera hemamê','نحاس، ضمان سنة':'Sifir, garantiya salek','أنبوب PPR 25 مم':'Lûleya PPR 25 mm','عود 4 متر':'Çîpek 4 metre','دفتر 100 ورقة':'Defterek 100 rûpel','سطر، غلاف مقوى':'Bi rêzik, bi bergê req','طقم أقلام':'Setek pênûs','12 قلماً':'12 pênûs','مطرقة حديد':'Çekûcê hesin','500 غ، يد خشب':'500 g, destikê dar','شريط قياس 5 متر':'Metreya 5 metreyî','قفل أوتوماتيك':'Bi qufla otomatîk','دهان بلاستيك أبيض':'Boyaxa plastîk a spî','عبوة 18 لتر':'Pakêtek 18 lître','رولو دهان':'Roloya boyaxê','مع يد':'Bi destik'});
 const t=k=>lang==='ku'&&KU[k]||k;
 function tr(r){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentNode.tagName==='SCRIPT')continue;if(n._o===undefined)n._o=n.nodeValue;const k=n._o.trim();n.nodeValue=lang==='ku'&&KU[k]?n._o.replace(k,KU[k]):n._o}}
+function trPh(r){var l=(r||document).querySelectorAll('[placeholder]');[].forEach.call(l,function(e){if(e._ph===undefined)e._ph=e.getAttribute('placeholder');var k=e._ph.trim();e.setAttribute('placeholder',lang==='ku'&&KU[k]?e._ph.replace(k,KU[k]):e._ph)})}
 const money=u=>cur==='SYP'?Math.round(u*RATE).toLocaleString(lang==='ku'?'en-US':'ar-SY')+(lang==='ku'?' SYP':' ل.س'):'$'+(+u.toFixed(2)).toLocaleString('en-US');
 const find=id=>PRODUCTS.find(x=>x.id==id);
 $("#storeName").textContent=STORE;$("#fName").textContent=STORE;$("#yr").textContent=new Date().getFullYear();
@@ -1502,7 +1511,7 @@ function render(keep){
   $("#items").innerHTML=ids.length?ids.map(i=>{const p=find(i);return `<div class="row"><span class="e">${icn(p.e)}</span><div class="n">${p.n}<br><small>${money(p.p)}</small></div><div class="qty"><button data-m="${i}" aria-label="إنقاص">−</button><b>${cart[i]}</b><button data-p="${i}" aria-label="زيادة">+</button></div></div>`}).join(""):`<p class="empty">السلة فارغة. أضف منتجاً من القائمة لتبدأ.</p>`;
   const sub=ids.reduce((a,i)=>a+find(i).p*cart[i],0),sh=ids.length?SHIP[$("#gov").value]:0;
   $("#sub").textContent=money(sub);$("#ship").textContent=ids.length?money(sh)+($("#gov").value==="ريف الدرباسية"?L(" (تقريبية)"," (nêzîk)"):""):"—";$("#total").textContent=money(sub+sh);
-  if(!keep){grid();pros()}save();ui();document.documentElement.lang=lang==='ku'?'ku':'ar';document.documentElement.dir=lang==='ku'?'ltr':'rtl';$('#lang').textContent=lang==='ku'?'عربي':'Kurdî';tr(keep?$("#cart"):document.body);
+  if(!keep){grid();pros()}save();ui();document.documentElement.lang=lang==='ku'?'ku':'ar';document.documentElement.dir=lang==='ku'?'ltr':'rtl';$('#lang').textContent=lang==='ku'?'عربي':'Kurdî';document.title=t('متجري – تسوّق أونلاين في سوريا');tr(keep?$("#cart"):document.body);trPh(keep?$("#cart"):document.body);
 }
 $("#chips").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;chips();grid();tr(document.body);reveal()}};
 $("#grid").onclick=e=>{const sc=e.target.closest("[data-shopc]");if(sc){openShop(sc.dataset.shopc);return}const b=e.target.closest("[data-add]");if(b){cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;render(true);return}
@@ -1565,7 +1574,7 @@ function pros(){
   $("#tgrid").innerHTML=TRADES.map(x=>{const n=PROS.filter(y=>y.t===x.id).length;
     return `<button class="tile" aria-pressed="${sel===x.id}" data-t="${x.id}">${n?`<b class="tc">${n}</b>`:""}<span class="te" aria-hidden="true">${icn(x.e)}</span><span class="tn">${x.n}</span></button>`}).join("");
   const cur=TRADES.find(x=>x.id===sel),l=PROS.filter(x=>x.t===sel);
-  $("#plist").innerHTML=!cur?`<p class="empty">اختر مهنة لعرض الأرقام</p>`:l.length?l.map(x=>`<article class="pro">${avatar(x)}<div class="pi"><h3>${esc(x.n)}</h3><small>${esc(x.c||"")}${x.d?" · "+esc(x.d):""}</small></div><div class="acts"><a class="btn call" href="tel:+${intl(x.ph)}">اتصال</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${intl(x.wa||x.ph)}">واتساب</a>${mapURL(x.m)?`<a class="btn map" target="_blank" rel="noopener" href="${esc(mapURL(x.m))}">${t('الخريطة')}</a>`:''}</div></article>`).join(""):`<p class="empty">ما في أصحاب مهن مسجلين بهالقسم حالياً.</p><button class="ghost" data-join>إذا بتشتغل بهالمهنة، سجّل رقمك</button>`;
+  $("#plist").innerHTML=!cur?`<p class="empty">اختر مهنة لعرض الأرقام</p>`:l.length?l.map(x=>`<article class="pro">${avatar(x)}<div class="pi"><h3>${esc(x.n)}</h3><small>${esc(x.c||"")}${x.d?" · "+esc(x.d):""}</small></div><div class="acts"><a class="btn call" href="tel:+${intl(x.ph)}">اتصال</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${intl(x.wa||x.ph)}">واتساب</a>${mapURL(x.m)?`<a class="btn map" target="_blank" rel="noopener" href="${esc(mapURL(x.m))}">${t('الخريطة')}</a>`:''}<a class="btn" href="#u=${encodeURIComponent(x.n)}">${t('زيارة الملف')}</a></div></article>`).join(""):`<p class="empty">ما في أصحاب مهن مسجلين بهالقسم حالياً.</p><button class="ghost" data-join>إذا بتشتغل بهالمهنة، سجّل رقمك</button>`;
 }
 function setView(v){view=v;$("#shop").hidden=v!=='shop';$("#pros").hidden=v!=='pros';$("#orders").hidden=v!=='orders';$("#veh").hidden=v!=='veh';$("#ads").hidden=v!=='ads';$("#tabAds").setAttribute('aria-selected',v==='ads');$("#tabVeh").setAttribute('aria-selected',v==='veh');
   $("#tabShop").setAttribute('aria-selected',v==='shop');$("#tabPros").setAttribute('aria-selected',v==='pros');$("#tabOrd").setAttribute('aria-selected',v==='orders');
@@ -2031,6 +2040,23 @@ $("#vconds").onclick=e=>{const b=e.target.closest("[data-vc]");if(b){vc=b.datase
     try{localStorage.setItem(KEYP,JSON.stringify(a))}catch(e){}
     apply(a)}).catch(()=>{});
 })();
+/* ترجمة مبكرة: لازم كل الخانات والنصوص الثابتة تكون جاهزة قبل أول رسم، حتى لو اللغة محفوظة كردية */
+addKU({
+ 'متجري – تسوّق أونلاين في سوريا':'Firoşgeha min – Kirîna serhêl li Sûriyê',
+ 'الرئيسية':'Sereke','المفضلة':'Bijare','النشر':'Weşan','ملفي':'Profîl',
+ 'زيارة الملف':'Serdana profîlê','انشر بالمتجر':'Li firoşgehê biweşîne',
+ 'اختر شو بدك تنشر — كل شي بيظهر بعد المراجعة.':'Hilbijêre tu ê çi biweşînî — her tişt piştî nirxandinê xuya dibe.',
+ 'أضف منتج لمحلك':'Hilberekê li dikana xwe zêde bike','أضف مركبة للبيع':'Wesayîtekê ji firotanê re zêde bike','أضف مركبة':'Wesayîtekê zêde bike','أضف صور من أعمالك':'Wêneyên karên xwe zêde bike',
+ 'سجّل كصاحب مهنة أو محل':'Wek xwediyê pîşeyê an dikanê tomar bibe','اسم وسعر وتصنيف وحتى 6 صور':'Nav, biha, beş û heta 6 wêne','حتى 10 صور مع كامل التفاصيل':'Heta 10 wêne bi hemû hûrguliyan','بتظهر بصفحة ملفك':'Di rûpela profîla te de xuya dike','بيظهر اسمك وصورتك بالدليل':'Nav û wêneyê te di rêberê de xuya dibe',
+ 'انضافت للمفضلة ✓':'Li bijareyan hate zêdekirin ✓','انشالت من المفضلة':'Ji bijareyan hate derxistin','مافي شي بالمفضلة بعد. اضغط على القلب بأي منتج لتحفظو هون.':'Hê tiştek li bijareyan tune. Li dilê hilberekê bitikîne da li vir tomar bibe.','تسوّق الآن':'Niha bikirr','هاي المنتجات اللي حفظتها بهالجهاز. اضغط القلب لتشيل أي منتج.':'Ev hilberên tu li vê cîhazê tomar kirine. Li dilê bitikîne da yekê jê bibî.','عدد المنتجات':'Hejmara hilberan','قيمة المفضلة':'Nirxa bijareyan','الموجود بالسلة منها':'Yên di selikê de','أضف الكل للسلة':'Hemûyan têxe selikê','افتح السلة':'Selikê veke','ضفنا كل المفضلة للسلة ✓':'Hemû bijare hatin zêdekirin ✓','أضفناه للسلة ✓':'Hate zêdekirin ✓','طلبك قيد المراجعة. بيظهر ملفك لما نوافق عليه.':'Daxwaza te di bin nirxandinê de ye. Profîla te piştî erêkirinê xuya dibe.','سجّل ملفك أول حتى تشوف ملفك.':'Pêşî profîla xwe tomar bike da tu profîla xwe bibînî.','سجّل ملفك أول حتى تنشر.':'Pêşî profîla xwe tomar bike da tu biweşînî.',
+ 'سيارة':'Erebe','دراجة نارية':'Motorsîklet','مستعملة':'Bikarhatî','جديدة':'Nû',
+ 'السعر بالدولار (اختياري)':'Biha bi dolarê (bijare)','السعر قبل الخصم (اختياري)':'Biha berî daxistinê (bijare)','وصف قصير (اختياري)':'Danasîna kurt (bijare)','صور واضحة للمنتج.':'Wêneyên zelal ên hilberê.','اسم المنتج':'Navê hilberê','السعر بالدولار':'Biha bi dolarê','أرسل المنتج للمراجعة':'Hilberê ji bo nirxandinê bişîne',
+ 'مثال: إلكترونيات':'Mînak: Elektronîk','هيونداي سوناتا 2015':'Hyundai Sonata 2015','المواصفات، حالة المحرك، الأوراق، المعاينة…':'Taybetmendî, rewşa motorê, belge, muayene…',
+ 'ريف الدرباسية':'Gundên Derbêsiyê','حالة مستعملة':'Rewşa bikarhatî','عروض فقط':'Tenê pêşkêş','ثبّت المتجر كتطبيق':'Firoşgehê wekî sepanê saz bike','فعّل إشعار الموافقة على ملفك':'Agahdariya erêkirina profîla xwe çalak bike','حذف ملفي':'Profîla min jê bibe',
+ 'تم التفعيل. بتوصلك إشعارات طلبك بعد ما تبعتو.':'Hat çalakkirin. Piştî ku fermanê bişînî, agahdariyên wê digihîjin te.','لازم تسجّل ملفك بالدليل أول (رقم الهاتف + رمز التعديل).':'Pêşî divê profîla xwe di rêberê de tomar bikî (hejmara telefonê + koda guhertinê).','هاد ملفك. افتحو من زر «ملفي» بالشريط السفلي لتضيف صور من أعمالك.':'Ev profîla te ye. Ji bişkoka «Profîl» a di şirîta jêrîn de veke da wêneyên karên xwe zêde bikî.',
+ 'منوصّل لكل مدن الحسكة':'Em digihînin hemû bajarên Hesekê','توصيل لباب البيت لكل مدينة بالمحافظة — اطلب ونحن نوصلك.':'Gihandin heta ber deriyê malê ji her bajarekî parêzgehê — ferman bide, em digihînin te.','مركز الانطلاق':'Xala destpêkê','مدن التوصيل':'Bajarên gihandinê','مسارات التوصيل':'Rêyên gihandinê','طلبات الزبائن':'Daxwazên mişteriyan','طلب':'Daxwaz','التصنيف':'Beş','اختر حتى 6 صور':'Heta 6 wêneyan hilbijêre','اخترنا أول 6 صور بس.':'Tenê 6 wêneyên pêşî hatin hilbijartin.','وصلت للحد الأقصى للإعلانات. احذف إعلان قديم.':'Gihîşt sînorê herî zêde yê îlanan. Îlaneke kevn jê bibe.',
+ 'انشر حتى 10 صور مع كامل التفاصيل. المركبة بتظهر بقسم المركبات بعد ما نراجعها.':'Heta 10 wêneyan bi hemû hûrguliyan biweşîne. Wesayît piştî nirxandina me di beşa wesayîtan de xuya dibe.','اسم المركبة (الموديل)':'Navê wesayîtê (model)','سنة الصنع (اختياري)':'Sala çêkirinê (bijare)','الحالة':'Rewş','الكيلومتراج (اختياري)':'Kîlometre (bijare)','وصف وتفاصيل (اختياري)':'Danasîn û hûrgulî (bijare)','اختر حتى 10 صور':'Heta 10 wêneyan hilbijêre','صور واضحة: أمام، خلف، جوانب، داخلية، عداد…':'Wêneyên zelal: pêş, paş, alî, hundir, metre…','أرسل المركبة للمراجعة':'Wesayîtê ji bo nirxandinê bişîne','اكتب اسم المركبة (الموديل).':'Navê wesayîtê (modelê) binivîse.','سنة الصنع مو منطقية.':'Sala çêkirinê ne mentiqî ye.','وصلت مركبتك للمراجعة، بتظهر بقسم المركبات بعد موافقتنا ✓':'Wesayîta te gihîşt nirxandinê, piştî erêkirina me xuya dibe ✓','اخترنا أول 10 صور بس.':'Tenê 10 wêneyên pêşî hatin hilbijartin.','هالميزة لأصحاب المحال المسجلين بالدليل. سجّل ملفك أول.':'Ev taybetî ji xwediyên dikanên tomarkirî ye. Pêşî profîla xwe tomar bike.'
+});
 chips();render();
 
 /* ===== حركات: ظهور البطاقات + طيران المنتج للسلة ===== */
@@ -2167,11 +2193,11 @@ function applyEdit(d,r){const x=PROS.find(y=>last9(y.ph)===last9(d.phone));if(!x
 function persistPros(){try{localStorage.setItem('sheetPros',JSON.stringify(PROS))}catch(e){}}
 function isOwnerOf(x){const o=getOwner();return !!(o&&x&&last9(o.ph)&&last9(o.ph)===last9(x.ph))}
 function openShop(name){if(pdlg.open)pdlg.close();if(sdlg.open)sdlg.close();location.hash='u='+encodeURIComponent(name)}
-function hideProfile(){curU=null;if(!ppage.hidden){ppage.hidden=true;document.body.style.overflow=''}}
+function hideProfile(){curU=null;if(!ppage.hidden){ppage.hidden=true;document.body.style.overflow=''}if(window.navSync)window.navSync()}
 function pcard(p,own){const im=(p.imgs&&p.imgs[0])||'',d=p.old&&p.old>p.p?Math.round((1-p.p/p.old)*100):0;
   return `<article class="pc"><button class="pc-i" data-pi="${p.id}" aria-label="${esc(String(p.n).replace(/<[^>]*>/g,''))}">${im?`<img src="${esc(im)}" data-alt="${esc(altURL(im))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="imgFb(this)">`:`<span class="pc-e" aria-hidden="true">${icn(p.e)}</span>`}${p.imgs&&p.imgs.length>1?`<span class="pc-n">${p.imgs.length} <svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3.1L8.6 5.5h6.8L16.9 8H20a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13.2" r="3.4"/></svg></span>`:''}${d?`<span class="pc-d">-${d}%</span>`:''}</button><div class="pc-b"><h3>${p.n}</h3>${p.d?`<small>${p.d}</small>`:''}<div class="pc-f"><span class="pc-p">${money(p.p)}</span><button class="pc-o" data-po="${p.id}">${t('اطلب من المتجر')}</button></div></div>${own?`<button class="gx" data-pd="${p.id}" aria-label="حذف"><svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>`:''}</article>`}
 function showProfile(name){
-  curU=name;const x=PROS.find(y=>y.n===name);ppage.hidden=false;document.body.style.overflow='hidden';
+  curU=name;const x=PROS.find(y=>y.n===name);ppage.hidden=false;document.body.style.overflow='hidden';if(window.navSync)window.navSync();
   if(!x){$("#ppBody").innerHTML=`<p class="empty">${t(PROS_READY?'ما لقينا هالملف.':'جاري التحميل…')}</p>`;tr(ppage);return}
   const T=TRADES.find(z=>z.id===x.t)||{},prods=PRODUCTS.filter(p=>p.shop===x.n),mu=mapURL(x.m),own=isOwnerOf(x),isShop=isShopT(x.t),w=x.w||[];
   $("#ppBody").innerHTML=`<div class="pp-cover"></div><div class="pp-head">${avatar(x,'xl')}<h1>${esc(x.n)}</h1></div>
@@ -2252,24 +2278,24 @@ $("#elink").onclick=async()=>{
 /* بطاقة "ملفي" بتبويب الدليل لصاحب الملف */
 function updOwnNote(){const o=getOwner(),el=$("#ownNote");if(!o||!SHEET_URL){el.hidden=true;return}
   const x=PROS.find(y=>last9(y.ph)===last9(o.ph));
-  if(x&&o){try{const k='ownOK_'+last9(o.ph);if(!localStorage.getItem(k)){localStorage.setItem(k,'1');addNotif('تمت الموافقة على ملفك «'+x.n+'» وصار ظاهر بالدليل ✓')}}catch(e){}}
+  if(x&&o){try{const k='ownOK_'+last9(o.ph);if(!localStorage.getItem(k)){localStorage.setItem(k,'1');addNotif(L('تمت الموافقة على ملفك «'+x.n+'» وصار ظاهر بالدليل ✓','Profîla te «'+x.n+'» hat erêkirin û niha di rêberê de xuya dibe ✓'))}}catch(e){}}
   if(x){el.hidden=false;el.innerHTML=`<div class="pi"><h3>${esc(x.n)}</h3><small>${t('هاد ملفك. افتحو من زر «ملفي» بالشريط السفلي لتضيف صور من أعمالك.')}</small></div>`}
   else if(PROS_READY){el.hidden=false;el.innerHTML=`<div class="pi"><h3>${esc(o.name||'')}</h3><small>${t('طلبك قيد المراجعة. بيظهر ملفك لما نوافق عليه.')}</small></div>`}
   else{el.hidden=true;return}tr(el)}
 $("#ownNote").onclick=e=>{const b=e.target.closest("[data-shop]");if(b)openShop(b.dataset.shop)};
 /* ===== إشعارات تغيّر حالة الطلب ===== */
 const FINAL_ST=['تم التسليم','ملغي'];
-function badge(){const n=orders.reduce((a,o)=>a+(o.un||0),0),b=$("#tabOrd");if(n)b.setAttribute('data-n',String(n));else b.removeAttribute('data-n')}
+function badge(){const n=orders.reduce((a,o)=>a+(o.un||0),0),b=$("#tabOrd");if(n)b.setAttribute('data-n',String(n));else b.removeAttribute('data-n');syncAppBadge()}
 function pushNotif(msg,tag){if(window.__osLogin)return;if(!('Notification' in window)||Notification.permission!=='granted')return;
   const o={body:msg,icon:'icon-192.png',tag:tag,dir:'auto'};
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(rg=>{if(rg&&rg.showNotification)rg.showNotification(STORE,o);else new Notification(STORE,o)}).catch(()=>{})}else new Notification(STORE,o)}catch(e){}}
 /* ===== صندوق الإشعارات ===== */
 let NF=[];try{NF=JSON.parse(localStorage.getItem('notifs')||'[]');if(!Array.isArray(NF))NF=[]}catch(e){}
 function saveNF(){try{localStorage.setItem('notifs',JSON.stringify(NF.slice(0,30)))}catch(e){}}
-function clearAppBadge(){try{navigator.clearAppBadge&&navigator.clearAppBadge()}catch(e){}try{caches.delete('store-badge')}catch(e){}}
-clearAppBadge();document.addEventListener('visibilitychange',()=>{if(!document.hidden)clearAppBadge()});
+function unreadAppCount(){const byOrders=orders.reduce((a,o)=>a+(o.un||0),0),byInbox=(typeof NF!=='undefined'?NF.filter(x=>!x.r).length:0);return Math.max(byOrders,byInbox)}
+function syncAppBadge(){try{if(!navigator.setAppBadge)return;Promise.resolve(navigator.setAppBadge(unreadAppCount())).catch(()=>{})}catch(e){}}
 function bellBadge(){const n=NF.filter(x=>!x.r).length,b=$("#bell");if(n)b.setAttribute('data-n',String(n>9?'9+':n));else b.removeAttribute('data-n')}
-function addNotif(m){m=String(m||'').trim();if(!m)return;const now=Date.now();if(NF.some(x=>x.m===m&&now-x.ts<36e5))return;NF.unshift({m:m,ts:now,r:0});NF=NF.slice(0,30);saveNF();bellBadge();if(ndlg.open)renderNF()}
+function addNotif(m){m=String(m||'').trim();if(!m)return;const now=Date.now();if(NF.some(x=>x.m===m&&now-x.ts<36e5))return;NF.unshift({m:m,ts:now,r:0});NF=NF.slice(0,30);saveNF();bellBadge();syncAppBadge();if(ndlg.open)renderNF()}
 const ndlg=$("#ndlg");
 addKU({'إشعارات الجوال غير متاحة على هذا المتصفح.':'Agahdariyên têlefonê di vê gerokê de ne berdest in.','الإشعارات موقوفة من إعدادات المتصفح.':'Agahdarî ji mîhengên gerokê hatine rawestandin.','اضغط «فعّل إشعارات الجوال» للسماح.':'Ji bo destûrê «Agahdariyên têlefonê çalak bike» bitikîne.','تم السماح — جاري الاشتراك بجهازك…':'Destûr hat — cîhazê te tê tomar kirin…','الجهاز مشترك — أكمل طلبك لربط رقمك.':'Cîhaz hat tomar kirin — fermanê temam bike da hejmara te were girêdan.','الجهاز مرتبط وجاهز ✓ رقم الربط: ':'Cîhaz girêdayî ye û amade ye ✓ Hejmara girêdanê: '});
 function osStatusText(){
@@ -2284,9 +2310,9 @@ function osStatusText(){
 function updOsStatus(){var el=document.getElementById("ndStatus");if(el)el.textContent=osStatusText()}
 function renderNF(){$("#nlist").innerHTML=NF.length?NF.map(x=>`<li class="${x.r?'':'nw'}">${esc(x.m)}<small>${new Date(x.ts).toLocaleString(lang==='ku'?'en-GB':'ar-SY',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'})}</small></li>`).join(''):`<li><small>${t('ما في إشعارات بعد.')}</small></li>`;
   $("#ndEnable").hidden=!(OS&&'Notification' in window&&Notification.permission==='default');updOsStatus();tr(ndlg)}
-$("#bell").onclick=()=>{renderNF();ndlg.showModal();NF.forEach(x=>x.r=1);saveNF();bellBadge()};
+$("#bell").onclick=()=>{renderNF();ndlg.showModal();NF.forEach(x=>x.r=1);saveNF();bellBadge();syncAppBadge()};
 $("#ndX").onclick=()=>ndlg.close();ndlg.addEventListener("click",e=>{if(e.target===ndlg)ndlg.close()});
-$("#ndClear").onclick=()=>{NF=[];saveNF();bellBadge();renderNF()};
+$("#ndClear").onclick=()=>{NF=[];saveNF();bellBadge();syncAppBadge();renderNF()};
 $("#ndEnable").onclick=async()=>{await enablePush();renderNF()};
 addKU({'حذف من القائمة':'Ji lîsteyê jê bibe','مسح الطلبات المنتهية':'Fermanên qediyayî paqij bike','تحذف هالطلب من قائمتك؟':'Ev ferman ji lîsteya te jê bibe?','انحذف من قائمتك ✓':'Ji lîsteya te hate jêbirin ✓','تمسح كل الطلبات المنتهية (المستلمة والملغية) من قائمتك؟':'Hemû fermanên qediyayî (hatine radest kirin û betal kirin) ji lîsteya te paqij bike?','انمسحت الطلبات المنتهية ✓':'Fermanên qediyayî hatin paqij kirin ✓'});
 addKU({'الإشعارات':'Agahdarî','فعّل إشعارات الجوال':'Agahdariyên têlefonê çalak bike','مسح الإشعارات':'Agahdariyan paqij bike','ما في إشعارات بعد.':'Hê agahdarî tune ne.','إلغاء الطلب':'Fermanê betal bike','تلغي هالطلب؟ رح نبلّغ صاحب المتجر فوراً.':'Fermanê betal bike? Em ê yekser ji xwediyê dikanê re bibêjin.','انلغى الطلب ✓ وبلّغنا صاحب المتجر.':'Ferman hate betal kirin ✓ û me ji xwediyê dikanê re got.','الطلب صار قيد التجهيز أو التوصيل وما عاد ينلغى من هون. تواصل معنا على واتساب.':'Ferman di amadekirinê an radestkirinê de ye û êdî nayê betal kirin. Bi WhatsApp bi me re têkilî daynî.','ما لقينا الطلب بالجدول. إذا لسا ما وصل، تواصل معنا على واتساب.':'Ferman di tabloyê de nehat dîtin. Bi WhatsApp bi me re têkilî daynî.','رقم الهاتف ما بيطابق الطلب.':'Hejmara telefonê bi fermanê re nagire.'});
@@ -2334,7 +2360,7 @@ bellBadge();(function(){
     if(!d||typeof d.ratings!=='object'||!d.ratings)return;RT=d.ratings;try{localStorage.setItem('ratings',JSON.stringify(RT))}catch(e){}
     refreshGrid();const f=$("#rtForm");if(curP&&pdlg.open&&(!f||f.hidden))fillProduct()}).catch(()=>{});
 })();
-badge();setTimeout(pollOrders,2500);setInterval(pollOrders,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){pollOrders();osLogin(osPhone());updOsStatus()}});
+badge();setTimeout(pollOrders,2500);setInterval(pollOrders,120000);document.addEventListener('visibilitychange',()=>{syncAppBadge();if(!document.hidden){pollOrders();osLogin(osPhone());updOsStatus()}});
 updOwnNote();
 openFromHash();
 </script>
@@ -2421,7 +2447,8 @@ function $(s){return document.querySelector(s)}
 var publg=$("#publg");
 function navSync(){var v=(typeof view!=='undefined')?view:'shop';
   [].forEach.call(document.querySelectorAll('#bnav .bn'),function(b){b.classList.remove('is-on')});
-  var sel=(v==='shop')?(favOnly?'#bnFav':'#bnHome'):((v==='pros'||v==='orders')?'#bnMe':null);
+  var pg=document.getElementById('ppage'),inProfile=!!(pg&&!pg.hidden);
+  var sel=inProfile?'#bnMe':((v==='shop')?(favOnly?'#bnFav':'#bnHome'):((v==='pros'||v==='orders')?'#bnMe':null));
   if(sel){var b=$(sel);if(b)b.classList.add('is-on')}}
 window.navSync=navSync;
 function favBadge(){var n=FAVS.size,b=$('#bnFavBadge'),btn=$('#bnFav');
@@ -2461,7 +2488,7 @@ addKU({'الرئيسية':'Sereke','المفضلة':'Bijare','النشر':'Weşa
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var LITE=document.body.classList.contains("lite");
 /* ترجمة نصوص قسم الخريطة وخانات المنتجات إلى الكورمانجية */
-addKU({'منوصّل لكل مدن الحسكة':'Em digihînin hemû bajarên Hesekê','توصيل لباب البيت لكل مدينة بالمحافظة — اطلب ونحن نوصلك.':'Gihandin heta ber deriyê malê ji her bajarekî parêzgehê — ferman bide, em digihînin te.','مركز الانطلاق':'Xala destpêkê','مدن التوصيل':'Bajarên gihandinê','مسارات التوصيل':'Rêyên gihandinê','سري كانية':'Serê Kaniyê','التصنيف':'Beş','اختر حتى 6 صور':'Heta 6 wêneyan hilbijêre','اخترنا أول 6 صور بس.':'Tenê 6 wêneyên pêşî hatin hilbijartin.','وصلت للحد الأقصى للإعلانات. احذف إعلان قديم.':'Gihîşt sînorê herî zêde yê îlanan. Îlaneke kevn jê bibe.'});
+addKU({'منوصّل لكل مدن الحسكة':'Em digihînin hemû bajarên Hesekê','توصيل لباب البيت لكل مدينة بالمحافظة — اطلب ونحن نوصلك.':'Gihandin heta ber deriyê malê ji her bajarekî parêzgehê — ferman bide, em digihînin te.','مركز الانطلاق':'Xala destpêkê','مدن التوصيل':'Bajarên gihandinê','مسارات التوصيل':'Rêyên gihandinê','طلبات الزبائن':'Daxwazên mişteriyan','طلب':'Daxwaz','سري كانية':'Serê Kaniyê','التصنيف':'Beş','اختر حتى 6 صور':'Heta 6 wêneyan hilbijêre','اخترنا أول 6 صور بس.':'Tenê 6 wêneyên pêşî hatin hilbijartin.','وصلت للحد الأقصى للإعلانات. احذف إعلان قديم.':'Gihîşt sînorê herî zêde yê îlanan. Îlaneke kevn jê bibe.'});
 var hd=document.querySelector("header"),sp=document.getElementById("scrollProgress");
 var on=function(){var y=window.scrollY||0,m=document.documentElement.scrollHeight-window.innerHeight;
   if(hd)hd.classList.toggle("scrolled",y>14);
@@ -2626,8 +2653,7 @@ if(tour&&bike&&truck&&tour.getTotalLength){
       if(pdlg&&pdlg.open)pdlg.close();
       if(fdlg.open)fdlg.close();
       location.hash='u='+encodeURIComponent(mine.n);
-      [].forEach.call(document.querySelectorAll('#bnav .bn'),function(b){b.classList.remove('is-on')});
-      bnMe.classList.add('is-on');
+      if(window.navSync)window.navSync();
       return;
     }
     toast(t('طلبك قيد المراجعة. بيظهر ملفك لما نوافق عليه.'));

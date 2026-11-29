@@ -119,8 +119,8 @@ document.querySelector('#tgrid [data-t="sanelec"]').dispatchEvent(new window.Mou
 await wait(80);
 const plist = $("#plist").innerHTML;
 check("الدليل بيعرض أصحاب المهن", plist.includes("أبو محمد"));
-check("ما في زر «الملف الشخصي» بالدليل", !plist.includes('data-shop=') && !plist.includes("الملف الشخصي"));
-check("الاسم ما عاد رابط لصفحة الملف", !plist.includes('href="#u='));
+check("ما في زر قديم «الملف الشخصي» بالدليل", !plist.includes('data-shop=') && !plist.includes("الملف الشخصي"));
+check("زر زيارة الملف صار رابط لصفحة الملف", plist.includes('href="#u=') && plist.includes("زيارة الملف"));
 check("أزرار الاتصال والواتساب باقية", plist.includes("tel:") && plist.includes("wa.me"));
 
 /* زر ملفي بدون تسجيل → نموذج الانضمام */

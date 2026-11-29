@@ -1,13 +1,13 @@
 # PROJECT_MAP.md — متجر متجري
 
-> GENERATED_AT: 2026-11 (تحقّق عبر shell: 2026-11-29 04:31 +03:00)
+> GENERATED_AT: 2026-11 (تحقّق عبر shell: 2026-11-29 05:05 +03:00)
 > SOURCE_OF_TRUTH: `index.html` — وهو الملف الذي تخدمه GitHub Pages فعلياً.
 
 ## [TECH_STACK]
 
 | الطبقة | التقنية | الإصدار/المرجع | تاريخ التحقق |
 | --- | --- | --- | --- |
-| الواجهة | HTML + CSS + JS مضمّنة في ملف واحد | `index.html` (~336KB) | 2026-11 |
+| الواجهة | HTML + CSS + JS مضمّنة في ملف واحد | `index.html` (~352KB) | 2026-11 |
 | النشر | GitHub Pages ( فرع `main` ) | `muhammadfx331.github.io/store` | 2026-11 |
 | البيانات | Google Apps Script → Sheet (`products=1`, `pros=1`, `vehicles=1`, `ratings=1`, POST orders) | رابط مُضمّن في `index.html` + `apps-script.fixed.gs` للصق في محرر السكربت | 2026-11 |
 | إشعارات الجوال | OneSignal Web SDK v16 (`external_id` = آخر 9 أرقام أو `adm…`) + REST `/notifications` | App ID عام في `index.html`؛ الـ Key سري في Script Properties فقط | 2026-11 |
@@ -33,12 +33,21 @@
 11. صفحة منتج → نجوم 1–5 + رأي → صف `التقييمات` بحالة «قيد المراجعة» → تغيير الحالة إلى «نعم» يظهر المتوسط والعدد بالمتجر.
 12. تبديل اللغة/العملة/الوضع الليلي → إعادة رسم النصوص والألوان → النص يبقى عربياً أو كورمانجياً والوضع محفوظ.
 13. السماح بالإشعارات/تغيّر الاشتراك → `OS.login(last9(الهاتف) أو adm…)` → OneSignal يربط الجهاز بـ external_id → تغيير «الحالة» بالجدول يرسل إشعاراً (`recipient_count > 0`).
+14. دليل المهنيين → «زيارة الملف» → هاش `#u=الاسم` → صفحة ملف عامة (بيانات المتجر + المعرض + منتجات المحل) → «رجوع» يعيد التمرير وإضاءة التبويب الصحيحة.
+15. فتح أي `<dialog>` (مفضلة/منتج/إشعارات…) → `html/body:has(dialog[open])` يمنع تمرير الخلفية → الإغلاق (X/Escape/نقر الخلفية) يعيد التمرير تلقائياً.
+16. اختيار Kurdî مع اللغة محفوظة → `addKU` مبكر قبل أول `render()` + ترجمة الخيارات والـ placeholders → لا تبقى حقول عربية في العرض الأول ولا بعد التبديل.
+17. طلب غير مقروء/إشعار جديد → `syncAppBadge()` → `navigator.setAppBadge(n)` → شارة رقمية على أيقونة PWA في المتصفحات الداعمة؛ تُمسح عند فتح الإشعارات أو تبويب الطلبات فقط.
+18. قسم الخريطة → طلبات زبائن متحركة (CSS) + رابط سعر الصرف `open.er-api.com` (كاش 6 ساعات + احتياطي 120) → حركة بلا API مدفوع ورقم SYP ظاهر في التذييل.
 
 ## [ARCHITECTURE]
 
 - المصدر الوحيد للمنتج: `index.html`. لا خطوة build لـ Pages؛ ملفات `App.tsx`/`ui.tsx`/`route.ts`/CSS المتفرّقة هي بقايا قالب Next **غير مستخدمة في النشر**.
 - طبقة الأنيميشن الجديدة: كتلة CSS واحدة في نهاية `<style>` (إضافة فقط). لا Shared/Core: مسار `index.html` مكرَّر مرتين في ملفَي اختبار فقط، بلا منطق، فالتجريد غير مبرَّر (Simplicity First).
 - حدود التعديل: الحركات تعمل بـ CSS وتُعطَّل تلقائياً مع `prefers-reduced-motion`؛ تغييرات JS في الإشعارات كانت سطرية (login/autoResubscribe/مستمعو الحالة) ولم تمسّ السلة أو الطلبات.
+- الترجمة: كتلة `addKU` واحدة قبل أول `chips();render()` تسبق الكتل المتأخرة؛ `trPh()` ترجم الـ placeholders و`document.title` يُحدَّث مع اللغة؛ خيارات المدن/المركبة تُترجم عبر `tr()` لا عبر template مزدوج.
+- التنقل: `navSync()` صار يعرف حالة `#ppage`، و`hideProfile()/showProfile()` تستدعيانه؛ أُزيلت الإضاءة اليدوية في زر «ملفي».
+- النوافذ والشارة: قفل التمرير CSS-only عبر `:has(dialog[open])`؛ `badge()/addNotif()/الجرس/visibilitychange` تستدعي `syncAppBadge()` بدل المسح عند كل فتح.
+- الخريطة: طبقة `.map-req` داخل SVG موجودة مع `.lite` و`prefers-reduced-motion`؛ سعر الصرف كان موجوداً أصلاً ويبقى مصدره مجانياً بدون مفتاح مع attribution.
 - OneSignal: `serviceWorkerPath` نسبية بلا slash بادئ، والـ scope `/store/push/onesignal/` منفصل عن `sw.js` الخاص بـ PWA. الـ REST Key لا يظهر أبداً في `index.html`.
 - الإشعارات من Apps Script: `pushOS_` يستخدم `Authorization: Key …` على `https://api.onesignal.com/notifications`، ويفحص `recipient_count`، ويحفظ `LAST_PUSH` للفحص دون كشف السر.
 - الاختبار: `smoke.mjs` و`smoke-store.mjs` يحمّلان `index.html` عبر jsdom مع محاكاة `fetch` و`matchMedia` و`<dialog>`؛ السكربت يُفحص أيضاً بـ `node --check`.
@@ -54,4 +63,5 @@
 | `apps-script.fixed.gs` ليس على GitHub | سكربت الجدول يُpaste في محرر Apps Script لا في Pages | لصق المحتوى في محرر السكربت + نشر إصدار جديد + تشغيل «تفعيل إشعارات الجوال» | pending |
 | نشر الويب في Apps Script | فحص المتصفح الحي أعاد HTML/302 بدل JSON على `?ratings=1` | إعادة النشر بـ «任何人 / Anyone» + «من أنا» وتحديث رابط `/exec` إن تغيّر | pending |
 | تحقّق وصول الإشعار للمستخدم | يحتاج subscription حقيقي وصلاحية إشعار مسموحة | تشغيل «فحص الإشعارات» ثم «تجربة إشعار على رقم» من قائمة السكربت | pending-user |
+| شارة رقمية على أيقونة PWA بعد إغلاق المتجر بالكامل | واجهة الويب لا تستطيع تحديث شارة أيقونة مشغّل مع إغلاق الصفحة؛ OneSignal Web لا يدعم badge، وAndroid/iOS لا يوفران BADGE API للويب | يتطلب تطبيق TWA/أصلي أو الاعتماد على نقطة الإشعار التي يرسمها النظام؛ ما أُضيف في المتجر هو الشارة في المتصفحات الداعمة أثناء تشغيل التطبيق | limited-by-platform |
 | تحذيرات `npm`: `eslint@9.39.4` و `@esbuild-kit/*` deprecated + 5 ثغرات moderate | تابعة لـ `package.json` الحالي، سابقة لعملنا | ترقية منظومة البناء بقرار منفصل؛ لم تُمسّ (خارج النطاق) | pre-existing |

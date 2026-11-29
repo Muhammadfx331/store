@@ -64,12 +64,22 @@ setTimeout(() => {
   check("visible UI polish present", !!d.querySelector("#scrollProgress") && (d.querySelector("style")?.textContent || "").includes("heroFlow") && (d.querySelector("style")?.textContent || "").includes("btnFlow"));
   check("push status UI present", !!d.querySelector("#ndStatus") && typeof dom.window.osStatusText === "function");
   check("reduced-motion guard present", (d.querySelector("style")?.textContent || "").includes("prefers-reduced-motion:reduce"));
+  check("dialog scroll lock present", (d.querySelector("style")?.textContent || "").includes("html:has(dialog[open])"));
+  check("courier loop is smooth", (d.querySelector("style")?.textContent || "").includes("@keyframes crRide{0%{transform:translateX(104vw);opacity:0}"));
+  check("map request animation present", !!d.querySelector(".map-req") && html.includes("طلبات الزبائن"));
+  check("profile visit links present", html.includes('href="#u=${encodeURIComponent(x.n)}"'));
+  check("nav highlight follows profile", html.includes("inProfile") && html.includes("if(window.navSync)window.navSync()"));
+  check("app badge sync present", html.includes("function syncAppBadge") && html.includes("navigator.setAppBadge"));
+  check("early translation block present", html.includes("ترجمة مبكرة") && html.includes("'سيارة':'Erebe'"));
   check("icn() converts sheet emoji", dom.window.icn && dom.window.icn("\u{1F6D2}\uFE0F").includes("<svg"));
   // تبديل اللغة للكورمانجية
   d.querySelector("#lang")?.click();
   check("Kurdî lang switch works", (d.querySelector("#lang")?.textContent || "").includes("عربي"));
   const kuH1 = d.querySelector(".hero h1")?.textContent || "";
   check("Kurdî hero text", kuH1.includes("Hilberên sûrî"));
+  check("Kurdî city options", [].some.call(d.querySelectorAll("#gov option"), o => o.textContent.includes("Derbêsiyê")));
+  check("Kurdî vehicle options", d.querySelector("#vat option[value=car]")?.textContent === "Erebe");
+  check("Kurdî placeholders", (d.querySelector("#van")?.getAttribute("placeholder") || "").includes("Hyundai"));
   d.querySelector("#lang")?.click();
   // فتح السلة وإضافة منتج من منتجات الجدول المحاكية
   d.querySelector('[data-add="77"]')?.click();

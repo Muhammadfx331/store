@@ -1,8 +1,16 @@
 /* اختبار دخان: يحمّل صفحة المتجر المطوّرة في jsdom ويراقب أخطاء وقت التشغيل */
 import { readFileSync, existsSync } from "node:fs";
 import { JSDOM, VirtualConsole } from "jsdom";
+import sharp from "sharp";
 
 const html = readFileSync("index.html", "utf8");
+const sw = readFileSync("sw.js", "utf8");
+const manifest = readFileSync("manifest.webmanifest", "utf8");
+const iconRaw = await sharp("icon-512.png").ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+const iconPx = (x, y) => {
+  const i = (y * iconRaw.info.width + x) * iconRaw.info.channels;
+  return [iconRaw.data[i], iconRaw.data[i + 1], iconRaw.data[i + 2]];
+};
 const errors = [];
 const logs = [];
 const vc = new VirtualConsole();
@@ -71,11 +79,18 @@ setTimeout(() => {
   check("map legend and request label removed", !d.querySelector(".maplegend") && !d.querySelector(".mlg") && !d.querySelector(".mkey") && !html.includes('class="mlg"') && !html.includes(">طلبات الزبائن<"));
   check("map convoy language-independent", html.includes("var ORDER=[1,0,7,8,6,5,4,3,2]") && html.includes("data-ci"));
   check("iOS header overlap guard present", html.includes("@supports (-webkit-touch-callout:none)") && html.includes("header{z-index:50;isolation:isolate;-webkit-transform:translateZ(0)"));
+  check("iOS profile bar stays above header", html.includes("#ppage{z-index:70}") && html.includes("body::after{z-index:72}") && html.includes("aside{z-index:73}"));
+  check("profile bar wraps + has currency control", !!d.querySelector("#ppCur") && !!d.querySelector(".pp-actions") && html.includes("syncPpCur") && html.includes("showProfile(curU);ppage.scrollTop=ppTop") && (d.querySelector("style")?.textContent || "").includes(".pp-actions{display:flex;gap:6px;flex-wrap:wrap"));
   check("iOS lite mode no longer hides map motion", html.includes("navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2") && html.includes("document.documentElement.classList.contains(\"lite\")||document.body.classList.contains(\"lite\")"));
   check("house-rent ad location field present", !!d.querySelector("#adLocWrap[hidden]") && [].some.call(d.querySelectorAll("#adcat option"), o => o.textContent === "بيت للايجار") && html.includes("loc:$(\"#adcat\").value==='بيت للايجار'"));
   check("profile visit links present", html.includes('href="#u=${encodeURIComponent(x.n)}"'));
   check("profile visit button uses store accent", html.includes('class="btn prod" href="#u=${encodeURIComponent(x.n)}"') && !html.includes('class="btn" href="#u=${encodeURIComponent(x.n)}"'));
   check("official icon adopted from icon1.png", html.includes("icon1.png") && ["icon-192.png", "icon-512.png", "apple-touch-icon.png"].every(f => existsSync(f)));
+  const c0 = iconPx(0, 0);
+  const cc = iconPx(Math.floor(iconRaw.info.width / 2), Math.floor(iconRaw.info.height / 2));
+  check("icon has no white border corners", !(c0[0] > 240 && c0[1] > 240 && c0[2] > 240) && iconRaw.data[3] === 255, c0.join(","));
+  check("icon keeps white bag inside", cc[0] > 240 && cc[1] > 240 && cc[2] > 240, cc.join(","));
+  check("icon cache-busted in webapp", html.includes("?v=3") && manifest.includes("?v=3") && sw.includes("?v=3") && sw.includes("store-v4") && html.includes("icon-192.png?v=3"));
   check("nav highlight follows profile", html.includes("inProfile") && html.includes("if(window.navSync)window.navSync()"));
   check("app badge sync present", html.includes("function syncAppBadge") && html.includes("navigator.setAppBadge"));
   check("early translation block present", html.includes("ترجمة مبكرة") && html.includes("'سيارة':'Erebe'"));

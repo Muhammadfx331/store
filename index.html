@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<!-- الأيقونة الرسمية مصدرها icon1.png؛ نسخ 192/512/180 مولّدة منها ومحسّنة للحجم -->
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=3">
+<!-- الأيقونة الرسمية مصدرها icon1.png؛ نسخ 192/512/180 مولّدة منها. ?v=3 لكسر كاش المتصفح والـ PWA -->
 <meta name="color-scheme" content="light dark">
 <script>try{var __t=localStorage.getItem("theme");if(__t==="light"||__t==="dark")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,8 +11,8 @@
 <meta name="description" content="تسوّق أونلاين من متجري: منتجات مختارة وأدوات بناء، وتوصيل لباب البيت في الدرباسية وقامشلو وعامودا وديرك وغيرها.">
 <meta name="theme-color" content="#e6f2ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#08130f" media="(prefers-color-scheme: dark)">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="متجري">
@@ -21,7 +21,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="متجري – تسوّق أونلاين في سوريا">
 <meta property="og:description" content="منتجات مختارة وأدوات بناء، وتوصيل لباب البيت.">
-<meta property="og:image" content="https://muhammadfx331.github.io/store/icon-512.png">
+<meta property="og:image" content="https://muhammadfx331.github.io/store/icon-512.png?v=3">
 <meta property="og:url" content="https://muhammadfx331.github.io/store/">
 <meta property="og:locale" content="ar_AR">
 <meta name="twitter:card" content="summary">
@@ -343,7 +343,8 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 #ppage{position:fixed;inset:0;z-index:8;overflow-y:auto;background:var(--bg);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);animation:fadeUp .35s backwards}
 #ppage[hidden]{display:none}
 .pp{max-width:760px;margin:auto;padding:0 16px 70px}
-.pp-top{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;gap:8px;padding:10px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.pp-top{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:10px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.pp-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .pp-top .pill{color:var(--ink);background:var(--glass-strong)}
 .pp-cover{height:120px;border-radius:26px;background:linear-gradient(135deg,var(--brand),#3b8f7f 55%,var(--accent))}
 .pp-head{display:flex;align-items:flex-end;gap:14px;margin:-46px 16px 0}
@@ -1020,6 +1021,9 @@ body,header,.card,.chip,.tile,.pro,.seg,aside,dialog{transition:background-color
   header{z-index:50;isolation:isolate;-webkit-transform:translateZ(0);transform:translateZ(0)}
   body::before{z-index:51}
   #scrollProgress{z-index:60}
+  #ppage{z-index:70}
+  body::after{z-index:72}
+  aside{z-index:73}
   .card,.pc,.vcard,.tile,.ad,.pro{position:relative;z-index:0;isolation:isolate}
   .card .badge,.card .fav,.tile .tc{z-index:1}
 }
@@ -1253,7 +1257,7 @@ body,header,.card,.chip,.tile,.pro,.seg,aside,dialog{transition:background-color
 </dialog>
 <section id="ppage" hidden aria-label="الملف الشخصي">
   <div class="pp">
-    <div class="pp-top"><button class="pill" id="ppBack">→ رجوع</button><span style="display:flex;gap:8px"><button class="pill" id="ppLang">Kurdî</button><button class="pill" id="ppShare">مشاركة</button><button class="pill" id="ppCart"><svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.2" cy="20" r="1.4"/><circle cx="17.2" cy="20" r="1.4"/><path d="M2.8 4h2.2l2.6 11.4a1.5 1.5 0 0 0 1.5 1.2h7.7a1.5 1.5 0 0 0 1.5-1.2L20.4 8H6"/></svg> <span id="ppCnt">0</span></button></span></div>
+    <div class="pp-top"><button class="pill" id="ppBack">→ رجوع</button><span class="pp-actions"><button class="pill" id="ppLang">Kurdî</button><button class="pill" id="ppCur" aria-label="تبديل العملة"></button><button class="pill" id="ppShare">مشاركة</button><button class="pill" id="ppCart"><svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.2" cy="20" r="1.4"/><circle cx="17.2" cy="20" r="1.4"/><path d="M2.8 4h2.2l2.6 11.4a1.5 1.5 0 0 0 1.5 1.2h7.7a1.5 1.5 0 0 0 1.5-1.2L20.4 8H6"/></svg> <span id="ppCnt">0</span></button></span></div>
     <div id="ppBody"></div>
   </div>
 </section>
@@ -2410,7 +2414,7 @@ function showProfile(name){
 $("#ppBack").onclick=()=>{hideProfile();if(location.hash)history.replaceState(null,"",location.pathname+location.search)};
 $("#ppCart").onclick=()=>$("#openCart").click();
 $("#ppLang").onclick=()=>$("#lang").click();
-new MutationObserver(()=>{$("#ppLang").textContent=$("#lang").textContent}).observe($("#lang"),{childList:true,characterData:true,subtree:true});$("#ppLang").textContent=$("#lang").textContent;
+new MutationObserver(()=>{$("#ppLang").textContent=$("#lang").textContent}).observe($("#lang"),{childList:true,characterData:true,subtree:true});$("#ppLang").textContent=$("#lang").textContent;$("#ppCur").onclick=()=>{var ppTop=ppage.scrollTop;$("#cur").click();if(curU&&!ppage.hidden){showProfile(curU);ppage.scrollTop=ppTop}};var syncPpCur=()=>{$("#ppCur").textContent=$("#cur").textContent;$("#ppCur").title=$("#cur").title};new MutationObserver(syncPpCur).observe($("#cur"),{childList:true,characterData:true,subtree:true,attributes:true});syncPpCur();
 new MutationObserver(()=>{$("#ppCnt").textContent=($("#cnt").textContent||'0').replace(/[^\d٠-٩]/g,'')||'0'}).observe($("#cnt"),{childList:true,characterData:true,subtree:true});
 $("#ppShare").onclick=async()=>{if(!curU)return;const url=location.origin+location.pathname+'#u='+encodeURIComponent(curU);
   if(navigator.share){try{await navigator.share({title:curU+' – '+STORE,url});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -2485,7 +2489,7 @@ $("#ownNote").onclick=e=>{const b=e.target.closest("[data-shop]");if(b)openShop(
 const FINAL_ST=['تم التسليم','ملغي'];
 function badge(){const n=orders.reduce((a,o)=>a+(o.un||0),0),b=$("#tabOrd");if(n)b.setAttribute('data-n',String(n));else b.removeAttribute('data-n');syncAppBadge()}
 function pushNotif(msg,tag){if(window.__osLogin)return;if(!('Notification' in window)||Notification.permission!=='granted')return;
-  const o={body:msg,icon:'icon-192.png',tag:tag,dir:'auto'};
+  const o={body:msg,icon:'icon-192.png?v=3',tag:tag,dir:'auto'};
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(rg=>{if(rg&&rg.showNotification)rg.showNotification(STORE,o);else new Notification(STORE,o)}).catch(()=>{})}else new Notification(STORE,o)}catch(e){}}
 /* ===== صندوق الإشعارات ===== */
 let NF=[];try{NF=JSON.parse(localStorage.getItem('notifs')||'[]');if(!Array.isArray(NF))NF=[]}catch(e){}

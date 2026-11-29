@@ -1007,6 +1007,20 @@ body,header,.card,.chip,.tile,.pro,.seg,aside,dialog{transition:background-color
 .cartbtn{background-image:linear-gradient(100deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent),color-mix(in srgb,var(--accent) 82%,#000))}
 @keyframes btnFlow{from{background-position:0% 50%}to{background-position:100% 50%}}
 @media (prefers-reduced-motion:reduce){#scrollProgress{transition:none}.hero h1,.send,.cartbtn{animation:none}.card::after,.tile::after,.sec::after{transition:none}}
+
+/* ===== 22) الموبايل: شريط الأقسام وشريط المهن قابلان للتمرير بلا قصّ للنص ===== */
+@media (max-width:640px){
+  .seg{justify-content:flex-start;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain}
+  .seg button{flex:0 0 auto;min-width:max-content;padding:9px 12px;font-size:.86rem;white-space:nowrap;scroll-snap-align:center}
+  .tgrid{display:flex;overflow-x:auto;gap:12px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain;scroll-snap-type:x proximity}
+  .tgrid::-webkit-scrollbar{display:none}
+  .tgrid .tile{flex:0 0 140px;min-width:140px;scroll-snap-align:start}
+  .tgrid .tn{font-size:.88rem;line-height:1.25}
+}
+@media (max-width:440px){
+  .seg button{font-size:.8rem;padding:8px 10px}
+  .tgrid .tile{flex-basis:132px;min-width:132px}
+}
 </style>
 </head>
 <body>
@@ -1570,17 +1584,25 @@ function proOf(name){return PROS.find(y=>y.n===name)}
 function avatar(x,size){const tr_=x&&TRADES.find(t=>t.id===x.t),e=tr_?tr_.e:'<svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 5.6 3.5h12.8L20 9"/><path d="M4 9a2.65 2.65 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.65 2.65 0 0 0 20 9"/><path d="M5.5 12v8h13v-8"/><path d="M10 20v-5.5h4V20"/></svg>';
   return `<span class="av${size?' '+size:''}" aria-hidden="true"><b style="font-weight:400">${icn(e)}</b>${x&&x.i?`<img src="${esc(x.i)}" data-alt="${esc(altURL(x.i))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('ld')" onerror="imgFb(this)">`:''}</span>`}
 function shopChip(name,cls){if(!name)return'';return `<button class="shopc ${cls||''}" data-shopc="${esc(name)}">${avatar(proOf(name),'s')}<span class="sn">${esc(name)}</span></button>`}
-function pros(){
-  $("#tgrid").innerHTML=TRADES.map(x=>{const n=PROS.filter(y=>y.t===x.id).length;
-    return `<button class="tile" aria-pressed="${sel===x.id}" data-t="${x.id}">${n?`<b class="tc">${n}</b>`:""}<span class="te" aria-hidden="true">${icn(x.e)}</span><span class="tn">${x.n}</span></button>`}).join("");
+function pros(listOnly){
+  if(!listOnly){
+    $("#tgrid").innerHTML=TRADES.map(x=>{const n=PROS.filter(y=>y.t===x.id).length;
+      return `<button class="tile" aria-pressed="${sel===x.id}" data-t="${x.id}">${n?`<b class="tc">${n}</b>`:""}<span class="te" aria-hidden="true">${icn(x.e)}</span><span class="tn">${x.n}</span></button>`}).join("");
+  }
   const cur=TRADES.find(x=>x.id===sel),l=PROS.filter(x=>x.t===sel);
+  /* تحديث القائمة بالضغط على مهنة: لا نعيد إدخال البلاطات ولا نعيد تشغيل حركة الظهور */
+  $("#plist").dataset.noReveal=listOnly?'1':'0';
   $("#plist").innerHTML=!cur?`<p class="empty">اختر مهنة لعرض الأرقام</p>`:l.length?l.map(x=>`<article class="pro">${avatar(x)}<div class="pi"><h3>${esc(x.n)}</h3><small>${esc(x.c||"")}${x.d?" · "+esc(x.d):""}</small></div><div class="acts"><a class="btn call" href="tel:+${intl(x.ph)}">اتصال</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${intl(x.wa||x.ph)}">واتساب</a>${mapURL(x.m)?`<a class="btn map" target="_blank" rel="noopener" href="${esc(mapURL(x.m))}">${t('الخريطة')}</a>`:''}<a class="btn" href="#u=${encodeURIComponent(x.n)}">${t('زيارة الملف')}</a></div></article>`).join(""):`<p class="empty">ما في أصحاب مهن مسجلين بهالقسم حالياً.</p><button class="ghost" data-join>إذا بتشتغل بهالمهنة، سجّل رقمك</button>`;
 }
 function setView(v){view=v;$("#shop").hidden=v!=='shop';$("#pros").hidden=v!=='pros';$("#orders").hidden=v!=='orders';$("#veh").hidden=v!=='veh';$("#ads").hidden=v!=='ads';$("#tabAds").setAttribute('aria-selected',v==='ads');$("#tabVeh").setAttribute('aria-selected',v==='veh');
   $("#tabShop").setAttribute('aria-selected',v==='shop');$("#tabPros").setAttribute('aria-selected',v==='pros');$("#tabOrd").setAttribute('aria-selected',v==='orders');
   if(v==='shop')reveal();if(v==='orders'){orders.forEach(o=>{o.un=0});saveOrders();badge();renderOrders();pollOrders();updNotifBox()}else if(v==='pros')updOwnNote();else if(v==='veh')vehicles();else if(v==='ads')ads()}
 $("#tabShop").onclick=()=>{favOnly=false;setView('shop');navSync()};$("#tabPros").onclick=()=>{setView('pros');navSync()};$("#tabOrd").onclick=()=>{setView('orders');navSync()};$("#tabVeh").onclick=()=>{setView('veh');navSync()};$("#tabAds").onclick=()=>{setView('ads');navSync()};$("#tabVeh").hidden=!SHEET_URL;$("#tabAds").hidden=!SHEET_URL;
-$("#tgrid").onclick=e=>{const b=e.target.closest("[data-t]");if(b){sel=sel===b.dataset.t?null:b.dataset.t;pros();tr($("#pros"))}};
+$("#tgrid").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;
+  sel=sel===b.dataset.t?null:b.dataset.t;
+  [].forEach.call($("#tgrid").querySelectorAll(".tile"),function(el){el.setAttribute('aria-pressed',String(el.dataset.t===sel))});
+  pros(true);tr($("#plist"));
+};
 $("#plist").onclick=e=>{if(e.target.closest("[data-join]"))openDlg('join',sel);const b=e.target.closest("[data-shop]");if(b)openShop(b.dataset.shop)};
 const dlg=$("#dlg");
 function openDlg(m,tid){mode=m;
@@ -2502,7 +2524,7 @@ if(slides.length>1){setInterval(function(){slides[si].classList.remove("is-on");
 if("IntersectionObserver" in window){
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:.1,rootMargin:"0px 0px -6% 0px"});
 var mark=function(n,i){n.classList.add("rv");n.style.setProperty("--rvd",((i%9)*55)+"ms");io.observe(n);};
-var scan=function(root){var list=root.querySelectorAll("#plist .pro, #tgrid .tile, #vlist .vcard, #mine .pro, .vf, #coverage .mapwrap");[].forEach.call(list,function(n,i){if(!n.classList.contains("rv"))mark(n,i);});};
+var scan=function(root){var list=root.querySelectorAll("#plist .pro, #tgrid .tile, #vlist .vcard, #mine .pro, .vf, #coverage .mapwrap");[].forEach.call(list,function(n,i){if(n.classList.contains("rv")||n.closest('[data-no-reveal="1"]'))return;mark(n,i);});};
 scan(document);
 ["#plist","#tgrid","#vlist","#mine"].forEach(function(sel){var c=document.querySelector(sel);if(!c)return;new MutationObserver(function(){scan(c);}).observe(c,{childList:true});});
 }

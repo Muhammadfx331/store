@@ -71,6 +71,14 @@ setTimeout(() => {
   check("nav highlight follows profile", html.includes("inProfile") && html.includes("if(window.navSync)window.navSync()"));
   check("app badge sync present", html.includes("function syncAppBadge") && html.includes("navigator.setAppBadge"));
   check("early translation block present", html.includes("ترجمة مبكرة") && html.includes("'سيارة':'Erebe'"));
+  check("mobile bars are horizontally scrollable", (d.querySelector("style")?.textContent || "").includes(".tgrid{display:flex;overflow-x:auto") && html.includes(".seg button{flex:0 0 auto;min-width:max-content"));
+  check("tile tap skips reveal animation", html.includes("data-no-reveal") && html.includes("pros(true)"));
+  const keptTile = d.querySelector('#tgrid .tile[data-t="sanelec"]');
+  const otherTile = d.querySelector('#tgrid .tile[data-t="build"]');
+  keptTile?.click();
+  check("tile tap keeps nodes (no blink)", !!keptTile && d.querySelector('#tgrid .tile[data-t="sanelec"]') === keptTile && !keptTile.classList.contains("rv"));
+  check("tile tap updates selection smoothly", keptTile?.getAttribute("aria-pressed") === "true" && otherTile?.getAttribute("aria-pressed") === "false");
+  keptTile?.click();
   check("icn() converts sheet emoji", dom.window.icn && dom.window.icn("\u{1F6D2}\uFE0F").includes("<svg"));
   // تبديل اللغة للكورمانجية
   d.querySelector("#lang")?.click();

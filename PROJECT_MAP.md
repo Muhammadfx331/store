@@ -1,13 +1,13 @@
 # PROJECT_MAP.md — متجر متجري
 
-> GENERATED_AT: 2026-11 (تحقّق عبر shell: 2026-11-29 05:05 +03:00)
+> GENERATED_AT: 2026-11 (تحقّق عبر shell: 2026-11-29 05:16 +03:00)
 > SOURCE_OF_TRUTH: `index.html` — وهو الملف الذي تخدمه GitHub Pages فعلياً.
 
 ## [TECH_STACK]
 
 | الطبقة | التقنية | الإصدار/المرجع | تاريخ التحقق |
 | --- | --- | --- | --- |
-| الواجهة | HTML + CSS + JS مضمّنة في ملف واحد | `index.html` (~352KB) | 2026-11 |
+| الواجهة | HTML + CSS + JS مضمّنة في ملف واحد | `index.html` (~354KB) | 2026-11 |
 | النشر | GitHub Pages ( فرع `main` ) | `muhammadfx331.github.io/store` | 2026-11 |
 | البيانات | Google Apps Script → Sheet (`products=1`, `pros=1`, `vehicles=1`, `ratings=1`, POST orders) | رابط مُضمّن في `index.html` + `apps-script.fixed.gs` للصق في محرر السكربت | 2026-11 |
 | إشعارات الجوال | OneSignal Web SDK v16 (`external_id` = آخر 9 أرقام أو `adm…`) + REST `/notifications` | App ID عام في `index.html`؛ الـ Key سري في Script Properties فقط | 2026-11 |
@@ -38,6 +38,8 @@
 16. اختيار Kurdî مع اللغة محفوظة → `addKU` مبكر قبل أول `render()` + ترجمة الخيارات والـ placeholders → لا تبقى حقول عربية في العرض الأول ولا بعد التبديل.
 17. طلب غير مقروء/إشعار جديد → `syncAppBadge()` → `navigator.setAppBadge(n)` → شارة رقمية على أيقونة PWA في المتصفحات الداعمة؛ تُمسح عند فتح الإشعارات أو تبويب الطلبات فقط.
 18. قسم الخريطة → طلبات زبائن متحركة (CSS) + رابط سعر الصرف `open.er-api.com` (كاش 6 ساعات + احتياطي 120) → حركة بلا API مدفوع ورقم SYP ظاهر في التذييل.
+19. شاشة ≤640px → `.seg`/`.tgrid` يتحولان لتمرير أفقي بـ `flex:0 0 auto` و`min-width:max-content` → لا قصّ لاسم «الخدمات وأصحاب المهن» ولا للبلاطات، ومساحة اللمس تبقى كافية.
+20. الضغط على بلاطة مهنة → تحديث `aria-pressed` في العقدة نفسها + `pros(true)` + `data-no-reveal="1"` → لا إعادة إدخال للعقد ولا وميض، واللون ينتقل بانتقال CSS موجود.
 
 ## [ARCHITECTURE]
 
@@ -48,6 +50,9 @@
 - التنقل: `navSync()` صار يعرف حالة `#ppage`، و`hideProfile()/showProfile()` تستدعيانه؛ أُزيلت الإضاءة اليدوية في زر «ملفي».
 - النوافذ والشارة: قفل التمرير CSS-only عبر `:has(dialog[open])`؛ `badge()/addNotif()/الجرس/visibilitychange` تستدعي `syncAppBadge()` بدل المسح عند كل فتح.
 - الخريطة: طبقة `.map-req` داخل SVG موجودة مع `.lite` و`prefers-reduced-motion`؛ سعر الصرف كان موجوداً أصلاً ويبقى مصدره مجانياً بدون مفتاح مع attribution.
+- الموبايل: كتلة CSS أخيرة في `<style>` تتجاوز `.seg button{flex:1}` و`#tabVeh{white-space:nowrap}` على الشاشات الصغيرة فقط؛ `.tgrid` يصير flex أفقي بـ snap، والعمودي/الـ desktop كما كان.
+- البلاطات: `pros(listOnly)` يبني الشريط مرة واحدة؛ الضغط يحدّث `aria-pressed` فقط ويعيد القائمة مع منع `.rv` عبر `data-no-reveal`، فلا وميض ولا إعادة تشغيل `popIn`.
+- التطبيق: TWA عبر PWABuilder/Bubblewrap هو المسار المجاني الأنسب، لكنه لا يحوّل اشتراك OneSignal Web إلى أصلي ولا يعطي شارة رقمية على أندرويد؛ `/.well-known/assetlinks.json` يجب أن يكون في جذر الدومين `muhammadfx331.github.io` وبصمة توقيع حقيقية.
 - OneSignal: `serviceWorkerPath` نسبية بلا slash بادئ، والـ scope `/store/push/onesignal/` منفصل عن `sw.js` الخاص بـ PWA. الـ REST Key لا يظهر أبداً في `index.html`.
 - الإشعارات من Apps Script: `pushOS_` يستخدم `Authorization: Key …` على `https://api.onesignal.com/notifications`، ويفحص `recipient_count`، ويحفظ `LAST_PUSH` للفحص دون كشف السر.
 - الاختبار: `smoke.mjs` و`smoke-store.mjs` يحمّلان `index.html` عبر jsdom مع محاكاة `fetch` و`matchMedia` و`<dialog>`؛ السكربت يُفحص أيضاً بـ `node --check`.
@@ -65,3 +70,5 @@
 | تحقّق وصول الإشعار للمستخدم | يحتاج subscription حقيقي وصلاحية إشعار مسموحة | تشغيل «فحص الإشعارات» ثم «تجربة إشعار على رقم» من قائمة السكربت | pending-user |
 | شارة رقمية على أيقونة PWA بعد إغلاق المتجر بالكامل | واجهة الويب لا تستطيع تحديث شارة أيقونة مشغّل مع إغلاق الصفحة؛ OneSignal Web لا يدعم badge، وAndroid/iOS لا يوفران BADGE API للويب | يتطلب تطبيق TWA/أصلي أو الاعتماد على نقطة الإشعار التي يرسمها النظام؛ ما أُضيف في المتجر هو الشارة في المتصفحات الداعمة أثناء تشغيل التطبيق | limited-by-platform |
 | تحذيرات `npm`: `eslint@9.39.4` و `@esbuild-kit/*` deprecated + 5 ثغرات moderate | تابعة لـ `package.json` الحالي، سابقة لعملنا | ترقية منظومة البناء بقرار منفصل؛ لم تُمسّ (خارج النطاق) | pre-existing |
+| تحويل المتجر إلى TWA/APK | `assetlinks.json` موجود تحت `/store/.well-known/` بينما Chrome يطلبه في جذر الدومين، والبصمة الحالية غير قابلة للتحقق بدون keystore/Play App Signing | نقل الملف إلى `https://muhammadfx331.github.io/.well-known/assetlinks.json` (أو دومين مخصص) واستبدال البصمة ببصمة التوقيع الحقيقية قبل بناء APK/AAB | pending-user |
+| إشعارات أصلية/شارة رقمية بعد إغلاق التطبيق | TWA + OneSignal Web يبقيان على Web Push؛ لا FCM ولا badge رقمي على أندرويد | إن كانت الشارة شرطاً: Capacitor/Android + OneSignal Android SDK + FCM + منطق badge/clear | decision-needed |

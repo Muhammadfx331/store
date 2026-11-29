@@ -60,6 +60,10 @@ setTimeout(() => {
   check("layer CSS present", (d.querySelector("style")?.textContent || "").includes("hero-slides"));
   check("SHEET_URL preserved", html.includes("script.google.com/macros/s/AKfycbza87CVglv96ldM2OZq9M5Mz"));
   check("OneSignal preserved", html.includes("26b0ec9e-2732-44f3-96f7-2b1fdde5652e"));
+  check("OneSignal re-subscribe + login listeners", html.includes("autoResubscribe:true") && html.includes("permissionChange") && html.includes("PushSubscription.addEventListener") && html.includes("osLogin(osPhone())"));
+  check("visible UI polish present", !!d.querySelector("#scrollProgress") && (d.querySelector("style")?.textContent || "").includes("heroFlow") && (d.querySelector("style")?.textContent || "").includes("btnFlow"));
+  check("push status UI present", !!d.querySelector("#ndStatus") && typeof dom.window.osStatusText === "function");
+  check("reduced-motion guard present", (d.querySelector("style")?.textContent || "").includes("prefers-reduced-motion:reduce"));
   check("icn() converts sheet emoji", dom.window.icn && dom.window.icn("\u{1F6D2}\uFE0F").includes("<svg"));
   // تبديل اللغة للكورمانجية
   d.querySelector("#lang")?.click();

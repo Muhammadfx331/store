@@ -18,6 +18,13 @@
   ],
   "screenshots": [
     {
+      "src": "screenshot-mobile.jpg",
+      "sizes": "1182x2560",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "متجري - الصفحة الرئيسية على الجوال"
+    },
+    {
       "src": "screenshot-wide.png",
       "sizes": "1920x1080",
       "type": "image/png",

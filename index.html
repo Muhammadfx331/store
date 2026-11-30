@@ -21,8 +21,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="متجري – تسوّق أونلاين في سوريا">
 <meta property="og:description" content="منتجات مختارة وأدوات بناء، وتوصيل لباب البيت.">
-<meta property="og:image" content="https://muhammadfx331.github.io/store/icon-512.png?v=3">
-<meta property="og:url" content="https://muhammadfx331.github.io/store/">
+<meta property="og:image" content="https://my-storesy.github.io/store/icon-512.png?v=3">
+<meta property="og:url" content="https://my-storesy.github.io/store/">
 <meta property="og:locale" content="ar_AR">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -212,6 +212,22 @@ header{animation:dropIn .7s cubic-bezier(.2,.8,.2,1) backwards}
 .cartbtn.bump{animation:bump .5s}
 aside.enter .row{animation:slideIn .5s backwards}
 aside.enter .row:nth-child(2){animation-delay:.08s}aside.enter .row:nth-child(3){animation-delay:.16s}aside.enter .row:nth-child(4){animation-delay:.24s}aside.enter .row:nth-child(n+5){animation-delay:.32s}
+/* انتقال سلس عند تبديل الأقسام وإعادة رسم القوائم */
+#orders:not([hidden]),#veh:not([hidden]),#ads:not([hidden]){animation:fadeUp .5s backwards}
+#orders:not([hidden])>*,#veh:not([hidden])>*,#ads:not([hidden])>*,.pgrid .pc{animation:fadeUp .5s backwards}
+#orders:not([hidden])>*:nth-child(2),#veh:not([hidden])>*:nth-child(2),#ads:not([hidden])>*:nth-child(2),.pgrid .pc:nth-child(2){animation-delay:.06s}
+#orders:not([hidden])>*:nth-child(3),#veh:not([hidden])>*:nth-child(3),#ads:not([hidden])>*:nth-child(3),.pgrid .pc:nth-child(3){animation-delay:.12s}
+#orders:not([hidden])>*:nth-child(4),#veh:not([hidden])>*:nth-child(4),#ads:not([hidden])>*:nth-child(4),.pgrid .pc:nth-child(4){animation-delay:.18s}
+#orders:not([hidden])>*:nth-child(5),#veh:not([hidden])>*:nth-child(5),#ads:not([hidden])>*:nth-child(5),.pgrid .pc:nth-child(5){animation-delay:.24s}
+#orders:not([hidden])>*:nth-child(n+6),#veh:not([hidden])>*:nth-child(n+6),#ads:not([hidden])>*:nth-child(n+6),.pgrid .pc:nth-child(n+6){animation-delay:.3s}
+@media (hover:hover){
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(6,26,22,.18),inset 0 1px 0 rgba(255,255,255,.5)}
+  .card .thumb img{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .card:hover .thumb img{transform:scale(1.05)}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* تبديل الوضع الليلي/النهاري يمرّر الألوان بسلاسة فقط أثناء التبديل */
+html.theming,html.theming *{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease!important}
 .fly{position:fixed;left:0;top:0;z-index:60;font-size:2.4rem;line-height:1;pointer-events:none;will-change:transform}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -1670,7 +1686,8 @@ const AR_FIX = {
   "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"5.5\" cy=\"16.5\" r=\"2.6\"/><circle cx=\"18.5\" cy=\"16.5\" r=\"2.6\"/><path d=\"M5.5 16.5h6.2l3.1-6.3h3.7\"/><path d=\"M13.6 6.8h2.9l2 9.7\"/><path d=\"M9.2 6.8h2.6l1.4 3.4\"/></svg> دراجات نارية": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"5.5\" cy=\"16.5\" r=\"2.6\"/><circle cx=\"18.5\" cy=\"16.5\" r=\"2.6\"/><path d=\"M5.5 16.5h6.2l3.1-6.3h3.7\"/><path d=\"M13.6 6.8h2.9l2 9.7\"/><path d=\"M9.2 6.8h2.6l1.4 3.4\"/></svg> دراجات نارية",
   "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 8.5a6 6 0 0 0-12 0c0 6.5-2.5 7.5-2.5 7.5h17S18 15 18 8.5\"/><path d=\"M10.3 20.5a2 2 0 0 0 3.4 0\"/></svg> فعّل إشعار الموافقة على ملفك": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 8.5a6 6 0 0 0-12 0c0 6.5-2.5 7.5-2.5 7.5h17S18 15 18 8.5\"/><path d=\"M10.3 20.5a2 2 0 0 0 3.4 0\"/></svg> فعّل إشعار الموافقة على ملفك",
   "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg> أضف صورة من أعمالك": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg> أضف صورة من أعمالك",
-  "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 3.3a2.6 2.6 0 0 1 3.7 3.7L7.6 20.1 2 21.5l1.4-5.6Z\"/></svg> عدّل بياناتي": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 3.3a2.6 2.6 0 0 1 3.7 3.7L7.6 20.1 2 21.5l1.4-5.6Z\"/></svg> عدّل بياناتي"
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 3.3a2.6 2.6 0 0 1 3.7 3.7L7.6 20.1 2 21.5l1.4-5.6Z\"/></svg> عدّل بياناتي": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 3.3a2.6 2.6 0 0 1 3.7 3.7L7.6 20.1 2 21.5l1.4-5.6Z\"/></svg> عدّل بياناتي",
+  "تم ربط هالجوال بإشعارات الإدارة. اضغط <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 8.5a6 6 0 0 0-12 0c0 6.5-2.5 7.5-2.5 7.5h17S18 15 18 8.5\"/><path d=\"M10.3 20.5a2 2 0 0 0 3.4 0\"/></svg> وفعّل الإشعارات.": "تم ربط هذا الهاتف بإشعارات الإدارة. اضغط <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 8.5a6 6 0 0 0-12 0c0 6.5-2.5 7.5-2.5 7.5h17S18 15 18 8.5\"/><path d=\"M10.3 20.5a2 2 0 0 0 3.4 0\"/></svg> وفعّل الإشعارات."
 };
 const arText=k=>AR_FIX[k]||k;
 const t=k=>lang==='ku'&&KU[k]?KU[k]:arText(k);
@@ -1740,7 +1757,7 @@ function applyTheme(){const r=document.documentElement;if(theme==='auto')r.remov
   const b=$('#theme');b.innerHTML=THEME_IC[theme];
   b.title={auto:'تلقائي حسب الجهاز',light:'نهاري',dark:'ليلي'}[theme];b.setAttribute('aria-label',b.title);
   try{localStorage.setItem('theme',theme)}catch(e){}}
-$('#theme').onclick=()=>{theme={auto:'light',light:'dark',dark:'auto'}[theme];applyTheme()};
+$('#theme').onclick=()=>{theme={auto:'light',light:'dark',dark:'auto'}[theme];var root=document.documentElement;if(!matchMedia('(prefers-reduced-motion:reduce)').matches){root.classList.add('theming');clearTimeout(window.__themeFade);window.__themeFade=setTimeout(function(){root.classList.remove('theming')},420)}applyTheme()};
 applyTheme();
 
 /* ===== المعلمين والمحلات ===== */
@@ -1768,7 +1785,7 @@ function pros(listOnly){
   const cur=TRADES.find(x=>x.id===sel),l=PROS.filter(x=>x.t===sel);
   /* تحديث القائمة بالضغط على مهنة: لا نعيد إدخال البلاطات ولا نعيد تشغيل حركة الظهور */
   $("#plist").dataset.noReveal=listOnly?'1':'0';
-  $("#plist").innerHTML=!cur?`<p class="empty">اختر مهنة لعرض الأرقام</p>`:l.length?l.map(x=>`<article class="pro">${avatar(x)}<div class="pi"><h3>${esc(x.n)}</h3><small>${esc(x.c||"")}${x.d?" · "+esc(x.d):""}</small></div><div class="acts"><a class="btn call" href="tel:+${intl(x.ph)}">اتصال</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${intl(x.wa||x.ph)}">واتساب</a>${mapURL(x.m)?`<a class="btn map" target="_blank" rel="noopener" href="${esc(mapURL(x.m))}">${t('الخريطة')}</a>`:''}<a class="btn prod" href="#u=${encodeURIComponent(x.n)}">${t('زيارة الملف')}</a></div></article>`).join(""):`<p class="empty">ما في أصحاب مهن مسجلين بهالقسم حالياً.</p><button class="ghost" data-join>إذا بتشتغل بهالمهنة، سجّل رقمك</button>`;
+  $("#plist").innerHTML=!cur?`<p class="empty">${t('اختر مهنة لعرض الأرقام')}</p>`:l.length?l.map(x=>`<article class="pro">${avatar(x)}<div class="pi"><h3>${esc(x.n)}</h3><small>${esc(x.c||"")}${x.d?" · "+esc(x.d):""}</small></div><div class="acts"><a class="btn call" href="tel:+${intl(x.ph)}">${t('اتصال')}</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${intl(x.wa||x.ph)}">${t('واتساب')}</a>${mapURL(x.m)?`<a class="btn map" target="_blank" rel="noopener" href="${esc(mapURL(x.m))}">${t('الخريطة')}</a>`:''}<a class="btn prod" href="#u=${encodeURIComponent(x.n)}">${t('زيارة الملف')}</a></div></article>`).join(""):`<p class="empty">${t('ما في أصحاب مهن مسجلين بهالقسم حالياً.')}</p><button class="ghost" data-join>${t('إذا بتشتغل بهالمهنة، سجّل رقمك')}</button>`;
 }
 function setView(v){view=v;$("#shop").hidden=v!=='shop';$("#pros").hidden=v!=='pros';$("#orders").hidden=v!=='orders';$("#veh").hidden=v!=='veh';$("#ads").hidden=v!=='ads';$("#tabAds").setAttribute('aria-selected',v==='ads');$("#tabVeh").setAttribute('aria-selected',v==='veh');
   $("#tabShop").setAttribute('aria-selected',v==='shop');$("#tabPros").setAttribute('aria-selected',v==='pros');$("#tabOrd").setAttribute('aria-selected',v==='orders');
@@ -1824,7 +1841,7 @@ let RS=0;
 const stars=a=>{const k=Math.max(0,Math.min(5,Math.round(a)));return '★'.repeat(k)+'☆'.repeat(5-k)};
 function rtMini(p){const r=RT[p.id];return r&&r.n?`<div class="rt-m" aria-label="${r.a}/5"><span class="stars">${stars(r.a)}</span> <span class="rt-n">${Number(r.a).toFixed(1)} (${r.n})</span></div>`:''}
 function cardHTML(p){const d=discOf(p);
-  return `<article class="card${d?' off':''}" data-id="${p.id}">${d?`<span class="badge">${t('خصم')} ${d}%</span>`:''}${favBtn(p.id)}${thumbHTML(p)}<div class="b"><h3><a class="plink" href="#p=${p.id}">${p.n}</a></h3><small>${p.d}</small>${rtMini(p)}${shopChip(p.shop)}<div class="price">${money(p.p)}${d?` <s class="old">${money(p.old)}</s>`:''}</div><button class="add" data-add="${p.id}">أضف للسلة</button></div></article>`}
+  return `<article class="card${d?' off':''}" data-id="${p.id}">${d?`<span class="badge">${t('خصم')} ${d}%</span>`:''}${favBtn(p.id)}${thumbHTML(p)}<div class="b"><h3><a class="plink" href="#p=${p.id}">${p.n}</a></h3><small>${p.d}</small>${rtMini(p)}${shopChip(p.shop)}<div class="price">${money(p.p)}${d?` <s class="old">${money(p.old)}</s>`:''}</div><button class="add" data-add="${p.id}">${t('أضف للسلة')}</button></div></article>`}
 const refreshGrid=()=>{grid();tr($("#shop"))};
 addKU({'خصم':'Daxistin'});
 $("#q").addEventListener("input",e=>{q=e.target.value.trim();refreshGrid()});
@@ -1859,7 +1876,7 @@ function similar(p){const sc=x=>(x.c===p.c?4:0)+(p.shop&&x.shop===p.shop?3:0)+(1
 function simHTML(p){const l=similar(p);return l.length?`<h3 class="sec">${t('منتجات مشابهة')}</h3><div class="sim">${l.map(x=>`<a class="sm" href="#p=${x.id}"><span class="si">${x.imgs&&x.imgs[0]?`<img src="${esc(x.imgs[0])}" alt="" loading="lazy" decoding="async">`:x.e}</span><b>${x.n}</b><span class="sp">${money(x.p)}</span></a>`).join('')}</div>`:''}
 function fillProduct(){const p=curP;if(!p)return;RS=0;
   $("#pdT").textContent=p.n;
-  $("#pdB").innerHTML=`${thumbHTML(p,true)}<p class="pd-c"><span class="chip" style="cursor:default">${p.c}</span></p>${rtMini(p)}<p class="pd-d">${p.d}</p>${p.shop?`<div class="pd-shop">${shopChip(p.shop)}<button class="ghost vs" data-shopc="${esc(p.shop)}"><svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 5.6 3.5h12.8L20 9"/><path d="M4 9a2.65 2.65 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.65 2.65 0 0 0 20 9"/><path d="M5.5 12v8h13v-8"/><path d="M10 20v-5.5h4V20"/></svg> ${t('زيارة المحل')}</button></div>`:''}<div class="price pd-p">${priceHTML(p)}</div><div class="pd-a"><button class="send" data-add="${p.id}">أضف للسلة</button><button class="ghost" id="pdShare">شارك</button></div>${rtBlock(p)}${simHTML(p)}`;
+  $("#pdB").innerHTML=`${thumbHTML(p,true)}<p class="pd-c"><span class="chip" style="cursor:default">${p.c}</span></p>${rtMini(p)}<p class="pd-d">${p.d}</p>${p.shop?`<div class="pd-shop">${shopChip(p.shop)}<button class="ghost vs" data-shopc="${esc(p.shop)}"><svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 5.6 3.5h12.8L20 9"/><path d="M4 9a2.65 2.65 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.65 2.65 0 0 0 20 9"/><path d="M5.5 12v8h13v-8"/><path d="M10 20v-5.5h4V20"/></svg> ${t('زيارة المحل')}</button></div>`:''}<div class="price pd-p">${priceHTML(p)}</div><div class="pd-a"><button class="send" data-add="${p.id}">${t('أضف للسلة')}</button><button class="ghost" id="pdShare">${t('شارك')}</button></div>${rtBlock(p)}${simHTML(p)}`;
   tr(pdlg)}
 async function sendRating(){const p=curP,er=$("#rtE");if(!p)return;if(!RS){er.textContent=t('اختر عدد النجوم.');return}
   const b=$("#rtSend"),old=b.textContent;b.disabled=true;b.textContent=t('جاري الإرسال…');er.textContent='';
@@ -2480,7 +2497,7 @@ $("#elink").onclick=async()=>{
 /* بطاقة "ملفي" بتبويب الدليل لصاحب الملف */
 function updOwnNote(){const o=getOwner(),el=$("#ownNote");if(!o||!SHEET_URL){el.hidden=true;return}
   const x=PROS.find(y=>last9(y.ph)===last9(o.ph));
-  if(x&&o){try{const k='ownOK_'+last9(o.ph);if(!localStorage.getItem(k)){localStorage.setItem(k,'1');addNotif(L('تمت الموافقة على ملفك «'+x.n+'» وصار ظاهر بالدليل ✓','Profîla te «'+x.n+'» hat erêkirin û niha di rêberê de xuya dibe ✓'))}}catch(e){}}
+  if(x&&o){try{const k='ownOK_'+last9(o.ph);if(!localStorage.getItem(k)){localStorage.setItem(k,'1');addNotif(L('تمت الموافقة على ملفك «'+x.n+t('» وصار ظاهر بالدليل ✓'),'Profîla te «'+x.n+'» hat erêkirin û niha di rêberê de xuya dibe ✓'))}}catch(e){}}
   if(x){el.hidden=false;el.innerHTML=`<div class="pi"><h3>${esc(x.n)}</h3><small>${t('هاد ملفك. افتحو من زر «ملفي» بالشريط السفلي لتضيف صور من أعمالك.')}</small></div>`}
   else if(PROS_READY){el.hidden=false;el.innerHTML=`<div class="pi"><h3>${esc(o.name||'')}</h3><small>${t('طلبك قيد المراجعة. بيظهر ملفك لما نوافق عليه.')}</small></div>`}
   else{el.hidden=true;return}tr(el)}
@@ -2555,7 +2572,7 @@ function osLogin(ph){const id=/^adm[a-f0-9]{16}$/.test(ph||'')?ph:last9(ph||'');
     try{O.Notifications.addEventListener('foregroundWillDisplay',ev=>{try{addNotif(ev.notification.body)}catch(_){}})}catch(_){}});
   const sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;document.head.appendChild(sc);
 })();
-(function(){const m=/^#admin=(adm[a-f0-9]{16})$/.exec(location.hash);if(m){try{localStorage.setItem('adminAlias',m[1])}catch(e){}history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{osLogin(m[1]);toast('تم ربط هالجوال بإشعارات الإدارة. اضغط <svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-2.5 7.5-2.5 7.5h17S18 15 18 8.5"/><path d="M10.3 20.5a2 2 0 0 0 3.4 0"/></svg> وفعّل الإشعارات.')},1500)}})();
+(function(){const m=/^#admin=(adm[a-f0-9]{16})$/.exec(location.hash);if(m){try{localStorage.setItem('adminAlias',m[1])}catch(e){}history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{osLogin(m[1]);toast(t('تم ربط هالجوال بإشعارات الإدارة. اضغط <svg xmlns="http://www.w3.org/2000/svg" class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-2.5 7.5-2.5 7.5h17S18 15 18 8.5"/><path d="M10.3 20.5a2 2 0 0 0 3.4 0"/></svg> وفعّل الإشعارات.'))},1500)}})();
 bellBadge();(function(){
   if(!SHEET_URL||!SHEET_PRODUCTS)return;
   fetch(SHEET_URL+(SHEET_URL.includes('?')?'&':'?')+'ratings=1').then(r=>r.json()).then(d=>{
@@ -2611,7 +2628,7 @@ function vehText(){
   if(d.desc)L.push('الوصف: '+d.desc);
   if(o.ph)L.push('رقم الناشر: '+o.ph);
   if(o.code)L.push('رمز التعديل: '+o.code);
-  L.push('—','(رح أرفق صور المركبة بهالمحادثة)');
+  L.push('—',t('(رح أرفق صور المركبة بهالمحادثة)'));
   return L.join('\n');
 }
 function vaFail(er,r){

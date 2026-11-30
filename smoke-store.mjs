@@ -29,7 +29,7 @@ let orderPosted = null;
 const adsPosted = [];
 
 const dom = new JSDOM(html, {
-  url: "https://muhammadfx331.github.io/store/",
+  url: "https://my-storesy.github.io/store/",
   runScripts: "dangerously",
   pretendToBeVisual: true,
   virtualConsole: vc,

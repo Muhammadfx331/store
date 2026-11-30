@@ -174,7 +174,7 @@ const STEPS = [
   },
   {
     t: "استبدل index.html",
-    d: "ادخل إلى مستودع Muhammadfx331/store ← Add file ← Upload files ← اسحب index.html الجديد ← اختر «Replace» عند التعارض ← Commit changes.",
+    d: "ادخل إلى مستودع My-StoreSy/store ← Add file ← Upload files ← اسحب index.html الجديد ← اختر «Replace» عند التعارض ← Commit changes.",
   },
   {
     t: "ارفع صور الهيدر",
@@ -331,7 +331,7 @@ export default function App() {
                   <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
                   <span className="mx-auto flex items-center gap-1.5 rounded-md bg-white/6 px-3 py-1 text-[10.5px] text-sand">
-                    muhammadfx331.github.io/store
+                    my-storesy.github.io/store
                   </span>
                   <span className="flex gap-1">
                     <button
@@ -520,12 +520,12 @@ export default function App() {
               <h2 className="font-display text-3xl font-900 text-paper md:text-4xl">طبّقها على GitHub خلال دقائق</h2>
             </div>
             <a
-              href="https://github.com/Muhammadfx331/store"
+              href="https://github.com/My-StoreSy/store"
               target="_blank"
               rel="noopener"
               className="hidden items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-[13px] font-semibold text-paper hover:border-mint/50 hover:bg-mint/10 transition-colors md:inline-flex"
             >
-              <IcGitHub className="w-4.5 h-4.5" /> Muhammadfx331/store
+              <IcGitHub className="w-4.5 h-4.5" /> My-StoreSy/store
             </a>
           </div>
 
@@ -658,7 +658,7 @@ export default function App() {
             <a href="/store/index.html" target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/5 px-4 py-2 text-seafoam hover:border-mint/50 hover:text-mint transition-colors">
               <IcExt className="w-4 h-4" /> معاينة المتجر الجديد
             </a>
-            <a href="https://muhammadfx331.github.io/store/" target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/5 px-4 py-2 text-seafoam hover:border-mint/50 hover:text-mint transition-colors">
+            <a href="https://my-storesy.github.io/store/" target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/5 px-4 py-2 text-seafoam hover:border-mint/50 hover:text-mint transition-colors">
               <IcArrowUp className="w-4 h-4" /> المتجر الحالي على GitHub Pages
             </a>
           </div>

@@ -19,7 +19,7 @@ vc.on("error", (...a) => errors.push("console.error: " + a.join(" ")));
 vc.on("log", (...a) => logs.push(a.join(" ")));
 
 const dom = new JSDOM(html, {
-  url: "https://muhammadfx331.github.io/store/",
+  url: "https://my-storesy.github.io/store/",
   runScripts: "dangerously",
   pretendToBeVisual: true,
   virtualConsole: vc,
@@ -72,6 +72,8 @@ setTimeout(() => {
   check("visible UI polish present", !!d.querySelector("#scrollProgress") && (d.querySelector("style")?.textContent || "").includes("heroFlow") && (d.querySelector("style")?.textContent || "").includes("btnFlow"));
   check("push status UI present", !!d.querySelector("#ndStatus") && typeof dom.window.osStatusText === "function");
   check("reduced-motion guard present", (d.querySelector("style")?.textContent || "").includes("prefers-reduced-motion:reduce"));
+  check("smooth section + card + theme motion present", (d.querySelector("style")?.textContent || "").includes("#orders:not([hidden])") && (d.querySelector("style")?.textContent || "").includes(".card:hover{transform:translateY(-4px)") && (d.querySelector("style")?.textContent || "").includes("html.theming") && (d.querySelector("style")?.textContent || "").includes("scroll-behavior:smooth"));
+  check("theme toggle drives color fade", html.includes("root.classList.add('theming')") && html.includes("__themeFade"));
   check("dialog scroll lock present", (d.querySelector("style")?.textContent || "").includes("html:has(dialog[open])"));
   check("courier loop is smooth", (d.querySelector("style")?.textContent || "").includes("@keyframes crRide{0%{transform:translateX(104vw);opacity:0}"));
   check("map request animation present", !!d.querySelector(".map-req") && html.includes("طلبات الزبائن"));
@@ -98,6 +100,16 @@ setTimeout(() => {
   const msaShown = dom.window.eval("t(" + JSON.stringify(msaKey) + ")");
   check("formal Arabic display layer active", msaShown === "لا توجد منتجات في هذا التصنيف حالياً.", msaShown);
   check("Kurdî value unchanged by display layer", dom.window.eval("(function(){var old=lang;lang='ku';var v=t(" + JSON.stringify(msaKey) + ");lang=old;return v})()") === "Niha di vê beşê de hilber tune ne.");
+  check("late raw strings now use formal Arabic", html.includes("toast(t('تم ربط هالجوال")
+    && html.includes('"تم ربط هذا الهاتف بإشعارات الإدارة. اضغط <svg')
+    && html.includes("+x.n+t('» وصار ظاهر بالدليل ✓')")
+    && html.includes("L.push('—',t('(رح أرفق صور المركبة بهالمحادثة)'))"));
+  check("approval suffix formal in ar", dom.window.eval("t('» وصار ظاهر بالدليل ✓')") === "» وأصبح ظاهراً في الدليل ✓");
+  check("vehicle fallback line formal in ar", dom.window.eval("t('(رح أرفق صور المركبة بهالمحادثة)')") === "(سأرفق صور المركبة في هذه المحادثة)");
+  check("dynamic grid/list strings use t()", html.includes('data-add="${p.id}">${t(\'أضف للسلة\')}')
+    && html.includes("${t('ما في أصحاب مهن مسجلين بهالقسم حالياً.')}")
+    && html.includes("${t('إذا بتشتغل بهالمهنة، سجّل رقمك')}"));
+  check("Kurdî values still intact after wrapping", dom.window.eval("(function(){var old=lang;lang='ku';var a=t('أضف للسلة'),b=t('اتصال'),c=t('واتساب');lang=old;return a+'|'+b+'|'+c})()") === "Têxe selikê|Telefon|WhatsApp");
   check("mobile bars are horizontally scrollable", (d.querySelector("style")?.textContent || "").includes(".tgrid{display:flex;overflow-x:auto") && html.includes(".seg button{flex:0 0 auto;min-width:max-content"));
   check("tile tap skips reveal animation", html.includes("data-no-reveal") && html.includes("pros(true)"));
   const keptTile = d.querySelector('#tgrid .tile[data-t="sanelec"]');

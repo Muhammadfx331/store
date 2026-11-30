@@ -9,6 +9,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
+  "prefer_related_applications": false,
+  "categories": ["shopping", "business"],
   "background_color": "#0f4c45",
   "theme_color": "#0f4c45",
   "icons": [

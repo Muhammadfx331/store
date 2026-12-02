@@ -965,6 +965,14 @@ header .logo{flex:none;min-width:0}
 dialog.spd{width:min(360px,calc(100% - 28px));text-align:center}
 .sp{padding:26px 22px 22px;display:grid;gap:10px;justify-items:center}
 .sp h2{margin:0}.sp p{margin:0;color:var(--mute);line-height:1.6}
+.cf-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.cf-acts .send,.cf-acts .ghost{min-width:118px}
+.sp-ic.warn{color:#b4740f}
+/* داخل التطبيق المثبّت: إزالة وميض اللمس الأزرق وإطار النقر + منع سحب الصفحة للتحديث */
+*{-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:contain;overscroll-behavior-x:contain}
+button,a,[role="button"],label,.tile,.seg,.pill,.send,.ghost{-webkit-touch-callout:none;touch-action:manipulation}
+@supports selector(:focus-visible){:focus:not(:focus-visible){outline:none}}
 .sp-ic{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.6),rgba(255,255,255,.12));border:1px solid var(--glass-line);box-shadow:0 10px 30px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .sp-ic svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .sp-ic.ok{color:#1b7a4b}.sp-ic.err{color:#c0392b}
@@ -1347,6 +1355,10 @@ body,header,.card,.chip,.tile,.pro,.seg,aside,dialog{transition:background-color
 
 <dialog id="spdlg" class="spd" aria-labelledby="spT">
   <div class="sp"><div class="sp-ic" id="spIc" aria-hidden="true"></div><h2 id="spT"></h2><p id="spM"></p><button class="send" id="spOk" hidden>تمام</button></div>
+</dialog>
+
+<dialog id="cfdlg" class="spd" aria-labelledby="cfT">
+  <div class="sp"><div class="sp-ic warn" id="cfIc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 8v5.5"/><path d="M12 17h.01"/><path d="M10.3 3.8 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.8a2 2 0 0 0-3.4 0Z"/></svg></div><h2 id="cfT"></h2><p id="cfM"></p><div class="cf-acts"><button class="send" id="cfYes">تأكيد</button><button class="ghost" id="cfNo">إلغاء</button></div></div>
 </dialog>
 
 <dialog id="ddlg" aria-labelledby="ddT">
@@ -1947,10 +1959,10 @@ $("#trkBtn").onclick=()=>track($("#ono").value);
 $("#ono").addEventListener("keydown",e=>{if(e.key==="Enter")track($("#ono").value)});
 $("#mine").addEventListener("click",async e=>{
   const rm=e.target.closest("[data-rm]");
-  if(rm){if(!confirm(t('تحذف هالطلب من قائمتك؟')))return;orders=orders.filter(x=>x.no!==rm.dataset.rm);saveOrders();badge();renderOrders();toast(t('انحذف من قائمتك ✓'));return}
-  if(e.target.closest("[data-rmall]")){if(!confirm(t('تمسح كل الطلبات المنتهية (المستلمة والملغية) من قائمتك؟')))return;orders=orders.filter(x=>x.st!=='تم التسليم'&&x.st!=='ملغي');saveOrders();badge();renderOrders();toast(t('انمسحت الطلبات المنتهية ✓'));return}
+  if(rm){if(!(await ask(t('تحذف هالطلب من قائمتك؟'))))return;orders=orders.filter(x=>x.no!==rm.dataset.rm);saveOrders();badge();renderOrders();toast(t('انحذف من قائمتك ✓'));return}
+  if(e.target.closest("[data-rmall]")){if(!(await ask(t('تمسح كل الطلبات المنتهية (المستلمة والملغية) من قائمتك؟'))))return;orders=orders.filter(x=>x.st!=='تم التسليم'&&x.st!=='ملغي');saveOrders();badge();renderOrders();toast(t('انمسحت الطلبات المنتهية ✓'));return}
   const cx=e.target.closest("[data-cx]");
-  if(cx){const o=orders.find(x=>x.no===cx.dataset.cx);if(!o)return;if(!confirm(t('تلغي هالطلب؟ رح نبلّغ صاحب المتجر فوراً.')))return;
+  if(cx){const o=orders.find(x=>x.no===cx.dataset.cx);if(!o)return;if(!(await ask(t('تلغي هالطلب؟ رح نبلّغ صاحب المتجر فوراً.'))))return;
     let ph=o.ph;if(!ph){try{ph=last9((JSON.parse(localStorage.getItem('info')||'null')||{}).ph)}catch(_){}}
     cx.disabled=true;
     try{const r=await postJSON({action:'cancel',order:o.no,phone:ph||''});
@@ -2137,6 +2149,22 @@ function spShow(kind,title,msg){spKind=kind;const ic=$("#spIc");ic.className='sp
   $("#spT").textContent=title;$("#spM").textContent=msg||'';$("#spOk").hidden=kind==='load';if(!spdlg.open)spdlg.showModal()}
 function spClose(){spKind='';if(spdlg.open)spdlg.close()}
 $("#spOk").onclick=spClose;spdlg.addEventListener('cancel',e=>{if(spKind==='load')e.preventDefault()});
+/* ===== تأكيد داخل التطبيق بدل نافذة المتصفح ===== */
+const cfdlg=$("#cfdlg");let cfDone=null;
+function ask(msg,okText){
+  $("#cfT").textContent=t('تأكيد');$("#cfM").textContent=msg||'';
+  $("#cfYes").textContent=okText||t('تأكيد');$("#cfNo").textContent=t('إلغاء');
+  return new Promise(resolve=>{
+    let done=false;
+    const settle=v=>{if(done)return;done=true;cfDone=null;if(cfdlg.open)cfdlg.close();resolve(v)};
+    cfDone=settle;
+    cfdlg.addEventListener('close',function once(){cfdlg.removeEventListener('close',once);settle(false)});
+    if(!cfdlg.open)cfdlg.showModal();
+  });
+}
+$("#cfYes").onclick=()=>{if(cfDone)cfDone(true)};
+$("#cfNo").onclick=()=>{if(cfDone)cfDone(false)};
+cfdlg.addEventListener('click',e=>{if(e.target===cfdlg&&cfDone)cfDone(false)});
 /* ===== الإعلانات: المستخدم بيرسل إعلانو وبيظهر بقسم مميّز عن المنتجات بعد المراجعة ===== */
 let ADS=[],ADS_READY=false,adc='all';
 const AD_CATS=['بيع','شراء','إيجار','بيت للايجار','خدمات','وظائف','أخرى'];
@@ -2449,10 +2477,10 @@ $("#ppBody").addEventListener("click",async e=>{
   const pi=e.target.closest("[data-pi]");
   if(pi){const p=PRODUCTS.find(y=>String(y.id)===pi.dataset.pi);if(p){if(p.imgs&&p.imgs.length)openLB(p.imgs.map(u=>({s:u,a:altURL(u),c:String(p.n).replace(/<[^>]*>/g,'')})),0);else location.hash='#p='+p.id}return}
   const po=e.target.closest("[data-po]");if(po){location.hash='#p='+po.dataset.po;return}
-  const pd=e.target.closest("[data-pd]");if(pd){if(!confirm(t('تحذف هالمنتج؟')))return;await removeProd(pd.dataset.pd);return}
+  const pd=e.target.closest("[data-pd]");if(pd){if(!(await ask(t('تحذف هالمنتج؟'))))return;await removeProd(pd.dataset.pd);return}
   if(e.target.closest("#ppAddProd")){openAddProd();return}
   const wd=e.target.closest("[data-wd]");
-  if(wd){if(!confirm(t('تحذف هالصورة؟')))return;await removeWork(wd.dataset.wd);return}
+  if(wd){if(!(await ask(t('تحذف هالصورة؟'))))return;await removeWork(wd.dataset.wd);return}
   const ad=e.target.closest("[data-add]");
   if(ad){cart[ad.dataset.add]=(cart[ad.dataset.add]||0)+1;render(true);toast(L('أضفناه للسلة ✓','Hate zêdekirin ✓'));return}
   if(e.target.closest("#ppAddWork")){openAddWork();return}
@@ -2506,13 +2534,17 @@ $("#ownNote").onclick=e=>{const b=e.target.closest("[data-shop]");if(b)openShop(
 const FINAL_ST=['تم التسليم','ملغي'];
 function badge(){const n=orders.reduce((a,o)=>a+(o.un||0),0),b=$("#tabOrd");if(n)b.setAttribute('data-n',String(n));else b.removeAttribute('data-n');syncAppBadge()}
 function pushNotif(msg,tag){if(window.__osLogin)return;if(!('Notification' in window)||Notification.permission!=='granted')return;
-  const o={body:msg,icon:'icon-192.png?v=3',tag:tag,dir:'auto'};
+  const o={body:msg,icon:'icon-192.png?v=3',badge:'notif-badge.png?v=1',tag:tag,dir:'auto'};
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(rg=>{if(rg&&rg.showNotification)rg.showNotification(STORE,o);else new Notification(STORE,o)}).catch(()=>{})}else new Notification(STORE,o)}catch(e){}}
 /* ===== صندوق الإشعارات ===== */
 let NF=[];try{NF=JSON.parse(localStorage.getItem('notifs')||'[]');if(!Array.isArray(NF))NF=[]}catch(e){}
 function saveNF(){try{localStorage.setItem('notifs',JSON.stringify(NF.slice(0,30)))}catch(e){}}
 function unreadAppCount(){const byOrders=orders.reduce((a,o)=>a+(o.un||0),0),byInbox=(typeof NF!=='undefined'?NF.filter(x=>!x.r).length:0);return Math.max(byOrders,byInbox)}
-function syncAppBadge(){try{if(!navigator.setAppBadge)return;Promise.resolve(navigator.setAppBadge(unreadAppCount())).catch(()=>{})}catch(e){}}
+function syncAppBadge(){try{const n=unreadAppCount();
+  if(n>0){if(navigator.setAppBadge)Promise.resolve(navigator.setAppBadge(n)).catch(()=>{})}
+  else if(navigator.clearAppBadge)Promise.resolve(navigator.clearAppBadge()).catch(()=>{})
+  else if(navigator.setAppBadge)Promise.resolve(navigator.setAppBadge(0)).catch(()=>{})
+}catch(e){}}
 function bellBadge(){const n=NF.filter(x=>!x.r).length,b=$("#bell");if(n)b.setAttribute('data-n',String(n>9?'9+':n));else b.removeAttribute('data-n')}
 function addNotif(m){m=String(m||'').trim();if(!m)return;const now=Date.now();if(NF.some(x=>x.m===m&&now-x.ts<36e5))return;NF.unshift({m:m,ts:now,r:0});NF=NF.slice(0,30);saveNF();bellBadge();syncAppBadge();if(ndlg.open)renderNF()}
 const ndlg=$("#ndlg");
@@ -2534,7 +2566,7 @@ $("#ndX").onclick=()=>ndlg.close();ndlg.addEventListener("click",e=>{if(e.target
 $("#ndClear").onclick=()=>{NF=[];saveNF();bellBadge();syncAppBadge();renderNF()};
 $("#ndEnable").onclick=async()=>{await enablePush();renderNF()};
 addKU({'حذف من القائمة':'Ji lîsteyê jê bibe','مسح الطلبات المنتهية':'Fermanên qediyayî paqij bike','تحذف هالطلب من قائمتك؟':'Ev ferman ji lîsteya te jê bibe?','انحذف من قائمتك ✓':'Ji lîsteya te hate jêbirin ✓','تمسح كل الطلبات المنتهية (المستلمة والملغية) من قائمتك؟':'Hemû fermanên qediyayî (hatine radest kirin û betal kirin) ji lîsteya te paqij bike?','انمسحت الطلبات المنتهية ✓':'Fermanên qediyayî hatin paqij kirin ✓'});
-addKU({'الإشعارات':'Agahdarî','فعّل إشعارات الجوال':'Agahdariyên têlefonê çalak bike','مسح الإشعارات':'Agahdariyan paqij bike','ما في إشعارات بعد.':'Hê agahdarî tune ne.','إلغاء الطلب':'Fermanê betal bike','تلغي هالطلب؟ رح نبلّغ صاحب المتجر فوراً.':'Fermanê betal bike? Em ê yekser ji xwediyê dikanê re bibêjin.','انلغى الطلب ✓ وبلّغنا صاحب المتجر.':'Ferman hate betal kirin ✓ û me ji xwediyê dikanê re got.','الطلب صار قيد التجهيز أو التوصيل وما عاد ينلغى من هون. تواصل معنا على واتساب.':'Ferman di amadekirinê an radestkirinê de ye û êdî nayê betal kirin. Bi WhatsApp bi me re têkilî daynî.','ما لقينا الطلب بالجدول. إذا لسا ما وصل، تواصل معنا على واتساب.':'Ferman di tabloyê de nehat dîtin. Bi WhatsApp bi me re têkilî daynî.','رقم الهاتف ما بيطابق الطلب.':'Hejmara telefonê bi fermanê re nagire.'});
+addKU({'تأكيد':'Piştrast bike','إلغاء':'Betal bike','الإشعارات':'Agahdarî','فعّل إشعارات الجوال':'Agahdariyên têlefonê çalak bike','مسح الإشعارات':'Agahdariyan paqij bike','ما في إشعارات بعد.':'Hê agahdarî tune ne.','إلغاء الطلب':'Fermanê betal bike','تلغي هالطلب؟ رح نبلّغ صاحب المتجر فوراً.':'Fermanê betal bike? Em ê yekser ji xwediyê dikanê re bibêjin.','انلغى الطلب ✓ وبلّغنا صاحب المتجر.':'Ferman hate betal kirin ✓ û me ji xwediyê dikanê re got.','الطلب صار قيد التجهيز أو التوصيل وما عاد ينلغى من هون. تواصل معنا على واتساب.':'Ferman di amadekirinê an radestkirinê de ye û êdî nayê betal kirin. Bi WhatsApp bi me re têkilî daynî.','ما لقينا الطلب بالجدول. إذا لسا ما وصل، تواصل معنا على واتساب.':'Ferman di tabloyê de nehat dîtin. Bi WhatsApp bi me re têkilî daynî.','رقم الهاتف ما بيطابق الطلب.':'Hejmara telefonê bi fermanê re nagire.'});
 function onStatus(o,s){const msg=L('طلبك رقم '+o.no+': '+s,'Fermana te '+o.no+': '+t(s));o.un=view==='orders'?0:(o.un||0)+1;toast(msg);addNotif(msg);pushNotif(msg,o.no)}
 let polling=false;
 async function pollOrders(){

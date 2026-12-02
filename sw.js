@@ -1,12 +1,13 @@
 /* Service worker: شبكة أولاً، وإذا ما في إنترنت بيفتح آخر نسخة محفوظة */
-const V = 'store-v4';
+const V = 'store-v5';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest?v=3',
   'icon-192.png?v=3',
   'icon-512.png?v=3',
-  'apple-touch-icon.png?v=3'
+  'apple-touch-icon.png?v=3',
+  'notif-badge.png?v=1'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
